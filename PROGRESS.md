@@ -8,6 +8,22 @@
 - Environment files, private enquiry records, Neon local configuration, build output and dependencies are excluded by `.gitignore`.
 - Local preview currently responds with HTTP 200 at `http://localhost:3000`.
 
+## Vercel production deployment
+
+- Deployed commit `020185b` to the existing Vercel Hobby project `intellion-tech/intellion-tech`. Production URL: `https://www.intellion.tech`; deployment URL: `https://intellion-tech-2650yh23f-intellion-tech.vercel.app`.
+- Production uses `INTELLION_ENQUIRY_MODE=neon` and a sensitive `DATABASE_URL` from the pooled connection of Neon project `super-leaf-09807798`, branch `production`. Direct Neon connectivity and the enquiry table were verified; no synthetic enquiry was added to the live database.
+- All 11 public routes returned HTTP 200 on `https://www.intellion.tech`. HTTP redirects to HTTPS, HTTPS returns 200, the homepage rendered correctly in Chrome, and no console warnings or errors were reported.
+- `www.intellion.tech` has the correct Vercel CNAME. The apex `intellion.tech` still points to Hostinger `2.57.91.91`; replace it with Vercel's required A records (`216.198.79.1` and `64.29.17.1`) to enable Vercel's configured 308 redirect to `www.intellion.tech`.
+- Vercel's GitHub App does not yet have access to `intellion-tech/intellion_tech`, so the project currently has no Git repository connection. Install the app for that repository and run `vercel git connect` to enable automatic deployments on pushes. The initial production deployment was made with Vercel CLI.
+- The local directory is linked to the Vercel project through ignored `.vercel` configuration. Environment secrets were not printed or committed.
+
+## Latest local website change — Leadership portraits
+
+- Added the user-supplied avatar to Muhammad Abdullah's `CEO and Founder` entry using `public/images/team/muhammad-abdullah-ceo.png`. Added a separate copy at `public/images/team/muhammad-tayyab-director.png` for Muhammad Tayyab's `Director and Founder` entry; the Director uses the same supplied avatar temporarily because no separate Director photo was provided.
+- Replaced the small text-only leadership list with full-width portrait cards matching the Advisor & Legal Team card grid, dimensions and responsive rules. Images use `object-fit: contain` on a white background so the complete avatar remains visible.
+- Browser verification confirmed CEO, Director and Advisor portrait containers matched exactly: `397.05 × 283.59px` at 1440px and `440 × 309.84px` in the narrow check, with zero horizontal overflow and no browser errors.
+- TypeScript, ESLint, all five enquiry tests and the production build passed. This change is verified locally and has not yet been deployed to the live Vercel site.
+
 ## Neon enquiry storage
 
 - The workspace is linked to the `production` branch of Neon project `super-leaf-09807798`. The local app uses `INTELLION_ENQUIRY_MODE=neon` and the private `DATABASE_URL` in `.env.local`.
