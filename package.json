@@ -1,0 +1,45 @@
+{
+  "name": "intellion-tech-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test:enquiry": "tsc tests/enquiry.test.ts --outDir build/enquiry-tests --target es2020 --module commonjs --skipLibCheck --strict && NODE_PATH=./node_modules/next/dist/compiled node --conditions=react-server build/enquiry-tests/tests/enquiry.test.js"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@neon/config": "^1.20.0",
+    "@neon/env": "^2.2.1",
+    "@neondatabase/serverless": "^1.2.2",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.4.0",
+    "gsap": "3.15.1",
+    "lenis": "1.3.32",
+    "lucide-react": "1.96.0",
+    "motion": "15.0.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shadcn": "^4.24.1",
+    "three": "0.187.0",
+    "tw-animate-css": "^1.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.187.0",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

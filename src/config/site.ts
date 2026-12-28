@@ -1,0 +1,7 @@
+export const siteConfig = {
+  name: "Intellion Tech",
+  description:
+    "Intellion Tech is an educational technology company that partners with educational institutions to deliver practical artificial intelligence and robotics training through dedicated trainers, structured curricula and hands-on learning experiences.",
+} as const;
+
+export const institutionTypes = ["School", "College", "University", "Academy", "Other"] as const;

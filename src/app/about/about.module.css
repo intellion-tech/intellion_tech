@@ -1,0 +1,201 @@
+.hero {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background: radial-gradient(ellipse 40% 66% at 75% 56%, #0b55c798, transparent), var(--ocean);
+  padding-block: clamp(9rem,11vw,12rem) clamp(3.5rem,6vw,6rem);
+}
+.hero::before, .invite::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle,#87cfff45 1px,transparent 1.5px) center / 24px 24px;
+  mask-image: radial-gradient(ellipse 48% 72% at 78% 52%,black,transparent);
+}
+.hero > div,.story > div,.values > div,.philosophy > div,.invite > div {
+  display: grid;
+  grid-template-columns: 51% 47%;
+  align-items: center;
+  justify-content: space-between;
+}
+.intro { z-index: 1 }
+.stamp {
+  width: fit-content;
+  transform: rotate(-5deg);
+  background: linear-gradient(110deg,var(--sunrise),var(--amber));
+  color: var(--ocean);
+  font: 600 clamp(1rem,1.52vw,1.58rem)/1.2 var(--font-sora);
+  letter-spacing: -.04em;
+  padding: .5em .92em;
+  border-radius: .48em;
+  margin: 0 0 clamp(1.6rem,2.3vw,2.6rem) .4rem;
+}
+.hero h1 {
+  font: 650 clamp(3rem,6.05vw,6.1rem)/1.04 var(--font-sora);
+  letter-spacing: -.061em;
+  text-wrap: initial;
+}
+.hero h1 > span { display: block; overflow: clip; padding-bottom: .13em; margin-bottom: -.13em }
+.hero h1 span span { display: block; width: fit-content }
+.hero h1 > span:last-child { color: var(--sky) }
+.hero h1 b { color: var(--sunrise); font-weight: inherit }
+.intro > p[data-copy] { margin-top: 1.8rem; max-width: 46ch; color: var(--ice); font-size: clamp(1rem,1.24vw,1.31rem); text-wrap: pretty }
+.down,.chipButton {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  font: 500 .83rem/1.35 var(--font-plex-mono);
+  min-height: 44px;
+}
+.down { margin-top: 1.65rem }
+.down svg { width: 2.6rem; height: 2.6rem; padding: .65rem; border: 1px solid #83b9eb99; border-radius: 50%; color: var(--sky); transition: transform .3s }
+.down:hover svg { transform: translateY(4px) }
+.processor { position: relative; display: grid; justify-items: center; width: 100%; isolation: isolate }
+.canvas { width: 93%; aspect-ratio: 1; position: relative; background: radial-gradient(ellipse closest-side, #009eff78,transparent) }
+.canvas canvas { touch-action: pan-y }
+.canvas img { object-fit: contain }
+.circuits { position: absolute; width: 119%; max-width: none; height: 93%; z-index: -1; pointer-events: none }
+.chipButton { border-radius: 3rem; border: 1px solid #69acdc85; padding: .62rem 1.18rem; background: #0b2345; transition: background-color .25s }
+.chipButton:hover { background: #1554d2 }
+.chipButton svg { color: var(--sky); width: 1.15rem }
+.story,.values,.split,.philosophy,.invite { --heading: clamp(2.3rem,4.28vw,4.4rem) }
+.story h2,.values h2,.split h2,.philosophy h2,.invite h2 {
+  font: 600 var(--heading)/1.08 var(--font-sora);
+  letter-spacing: -.061em;
+  text-wrap: balance;
+}
+.story em,.values em,.philosophy em,.invite em { font-style: normal; color: var(--royal) }
+.story,.values { background: var(--cloud); color: var(--ocean) }
+.story { background: linear-gradient(160deg, var(--cloud) 54%, var(--ice)) }
+.story,.values,.philosophy,.invite { padding-block: clamp(3.25rem,6vw,6.15rem) }
+.story > div { grid-template-columns: 46% 47% }
+.photo { position: relative; aspect-ratio: 1.45; border-radius: clamp(1rem,2vw,2rem); overflow: hidden }
+.photo img { object-fit: cover; object-position: 50% 60% }
+.story figcaption { font-size: .78rem; color: var(--slate); margin-top: .65rem }
+.story figcaption a { text-decoration: underline; text-underline-offset: .2em }
+.story h2 ~ p,.philosophy h2 ~ p { margin-top: 1.28rem; color: var(--slate); max-width: 54ch }
+.story h2 + p { font-size: var(--font-size-lead); color: var(--ocean); line-height: 1.48 }
+.split { display: grid; grid-template-columns: 1fr 1fr; background: var(--ocean) }
+.split article { padding-block: var(--space-section-compact); color: white }
+.split article:first-child { padding-left: max(6vw, (100vw - 88rem) / 2); background: #2055e4 }
+.split article:last-child { padding-right: max(6vw, (100vw - 88rem) / 2) }
+.split article > div { width: 86%; position: relative }
+.split article:last-child > div { margin-left: auto }
+.split article > div > svg {
+  width: clamp(5rem,10vw,10rem); height: auto;
+  display: block; margin-bottom: 1.5rem; color: var(--ice);
+}
+.split article:last-child svg { color: var(--sky) }
+.index { font: 500 .76rem/1.4 var(--font-plex-mono); text-transform: uppercase; letter-spacing: .13em; margin-bottom: 1rem }
+.split h2 { font-size: calc(var(--heading) * .83) }
+.split h2 + p { color: var(--ice); margin-block: 1.15rem; max-width: 46ch; font-size: clamp(1rem,1.26vw,1.25rem) }
+.split summary {
+  width: fit-content; cursor: pointer; list-style: none; display: flex; gap: .8rem; align-items: center;
+  min-height: 44px; font: 500 1rem var(--font-sora);
+}
+.split summary::-webkit-details-marker { display: none }
+.split details p { max-width: 48ch; font-size: .98rem; padding-top: .6rem }
+.split summary svg,.valueList button svg:last-child { width: 1.3rem; transition: transform .3s }
+.split details[open] svg,.valueList button[aria-expanded=true] svg:last-child { transform: rotate(45deg) }
+.values > div { grid-template-columns: 38% 55%; align-items: start }
+.values > div > div:first-child { padding-top: .9rem }
+.valueList { border-top: 1px solid var(--border-strong) }
+.valueList > div { border-bottom: 1px solid var(--border-subtle) }
+.valueList button {
+  width: 100%; display: grid; grid-template-columns: 2.5rem 1fr auto; gap: 1rem;
+  align-items: center; padding-block: 1.12rem; text-align: left; transition: color .2s;
+  font: 550 clamp(1.15rem,1.7vw,1.8rem)/1.2 var(--font-sora);
+  letter-spacing: -.04em;
+}
+.valueList button svg:first-child { width: 2rem; color: var(--royal); transition: transform .35s }
+.valueList button:is(:hover,[aria-expanded=true]) { color: #194ac8 }
+.valueList button:is(:hover,[aria-expanded=true]) svg:first-child { transform: rotate(-12deg); color: #e56715 }
+.valueList p { color: var(--slate); margin: 0 2rem 1.2rem 3.5rem; max-width: 49ch }
+.philosophy { background: var(--ice); color: var(--ocean) }
+.philosophy > div { grid-template-columns: 44% 49% }
+.experiment { padding: clamp(1.5rem,2.85vw,3rem); border-radius: 2rem; background: radial-gradient(ellipse at 52% -20%,#1c53bc,transparent 70%),var(--ocean); color: var(--cloud) }
+.steps { display: flex; justify-content: space-between; position: relative }
+.steps::before {
+  content: ""; position: absolute; inset: 2rem 12% auto; height: 1px;
+  background: repeating-linear-gradient(to right, var(--sky) 0 5px, transparent 5px 9px);
+}
+.steps button {
+  position: relative; font-size: clamp(.78rem,1vw,1rem); font-weight: 550; display: grid; justify-items: center; gap: .58rem;
+  min-width: 24%; color: var(--ice);
+}
+.steps svg {
+  width: 4rem; height: 4rem; border-radius: 50%; background: #103578; border: 1px solid #8ddbffac;
+  color: var(--sky); padding: .38rem; transition: background-color .32s, color .32s, transform .32s;
+}
+.steps button[aria-pressed=true] svg { background: var(--sunrise); color: var(--ocean); border-color: var(--sunrise); transform: scale(1.08) }
+.steps button[aria-pressed=true] { color: var(--amber) }
+.lesson { border-top: 1px solid #eaf3ff3d; padding-top: 1.45rem; margin-top: 1.6rem }
+.lesson h3 { font-size: clamp(1.22rem,1.6vw,1.65rem); font-weight: 550; line-height: 1.22; letter-spacing: -.04em }
+.lesson p { margin-top: .72rem; color: var(--ice); font-size: 1rem; min-height: 4.95em }
+.lesson button { display: flex; align-items: center; gap: .6rem; min-height: 44px; color: var(--sky); font-weight: 550; margin-top: .45rem }
+.invite { position: relative; background: radial-gradient(ellipse at 80% 120%, #123b89,transparent 70%),var(--ocean) }
+.invite > div { position: relative; grid-template-columns: 62% auto }
+.invite h2 { font-size: clamp(2.3rem,4vw,4rem); max-width: 22ch }
+.invite em { color: var(--sky) }
+@media (prefers-reduced-motion:no-preference) {
+  .circuits path[pathLength] { animation: pulse 3.8s linear 1; stroke-dashoffset: 42 }
+  .split article:is(:hover,:focus-within,:has(details[open])) .dart { animation: aim .75s var(--ease-emphasized) }
+  .split article:is(:hover,:focus-within,:has(details[open])) .orbit { animation: orbit 1.4s var(--ease-emphasized) }
+  .valueList p:not([hidden]),.lesson,.split details[open] p { animation: enter .38s var(--ease-standard) }
+}
+@keyframes pulse { from { stroke-dashoffset: 150 } to { stroke-dashoffset: 42 } }
+@keyframes aim { from { transform: translate(20px,-17px) } }
+@keyframes orbit { from { transform: rotate(-110deg) } }
+@keyframes enter { from { opacity: 0; transform: translateY(.65rem) } }
+@media(max-width: 64rem) {
+  .hero h1 { font-size: 5.95vw }
+  .intro > p[data-copy] { margin-top: 1.3rem }
+  .story > div,.philosophy > div { grid-template-columns: 44% 51% }
+  .photo { aspect-ratio: .9 }
+  .invite > div { grid-template-columns: 56% auto }
+}
+@media(max-width: 50rem) {
+  .hero { padding-block: 7.65rem 3.15rem; background: radial-gradient(ellipse 65% 38% at 50% 72%, #0b55c786,transparent),var(--ocean) }
+  .hero > div,.story > div,.values > div,.philosophy > div,.invite > div { grid-template-columns: 1fr; max-width: 36rem; gap: 2rem }
+  .hero > div { gap: .4rem }
+  .hero h1 { font-size: min(11.5vw,4.6rem) }
+  .stamp { margin-bottom: 1.35rem }
+  .down { display: none }
+  .processor { max-width: 30rem; margin-inline: auto }
+  .canvas { width: min(90%,38svh); min-width: 12rem }
+  .circuits { width: 111% }
+  .story figure { order: 1 }
+  .photo { aspect-ratio: 1.45 }
+  .split { display: block }
+  .split article:first-child,.split article:last-child { padding: 2.5rem 6% }
+  .split article > div { width: 100%; margin-inline: auto; max-width: 36rem }
+  .split article > div > svg { float: right; margin: -.75rem 0 .35rem .5rem; width: 4.6rem }
+  .values br { display: none }
+  .invite > div { justify-items: start; gap: 1.65rem }
+}
+@media(max-width: 35rem) {
+  .hero { padding-block: 6.6rem 2.2rem }
+  .intro > p[data-copy] { font-size: .97rem; line-height: 1.5; margin-top: 1.05rem }
+  .canvas { width: min(90%,36svh) }
+  .story,.values,.split,.philosophy,.invite { --heading: clamp(2rem,9.3vw,3rem) }
+  .split article > div > svg { width: 3.65rem }
+  .valueList button { grid-template-columns: 1.8rem 1fr 1.25rem; gap: .65rem; font-size: 1.08rem }
+  .valueList button svg:first-child { width: 1.6rem }
+  .valueList p { margin-inline: 0 }
+  .experiment { border-radius: 1.4rem; padding: 1.18rem }
+  .steps { margin-inline: -.48rem }
+  .steps button { font-size: clamp(.66rem,2.95vw,.86rem) }
+  .steps svg { width: 3rem; height: 3rem }
+  .steps::before { top: 1.5rem }
+  .lesson p { min-height: 0 }
+  .invite h2 { font-size: var(--heading) }
+  .invite a { padding-inline: 1.1em; gap: .6rem; font-size: .84rem }
+}
+@media(max-width: 23rem) and (max-height: 44rem) {
+  .hero { padding-top: 5.95rem }
+  .stamp { font-size: .9rem; margin-bottom: .9rem }
+  .hero h1 { font-size: 11vw }
+  .intro > p[data-copy] { font-size: .91rem; margin-top: .9rem }
+  .canvas { width: 30svh; min-width: 10rem }
+}

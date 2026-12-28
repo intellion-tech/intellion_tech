@@ -1,0 +1,270 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: radial-gradient(ellipse 46% 70% at 74% 54%, #174da1 0%, #0a2954 52%, transparent 93%), var(--ocean);
+  color: var(--cloud);
+}
+.hero::before, .lab::before {
+  position: absolute;
+  content: "";
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(circle, #83cdff55 .84px, transparent 1px) 50% / 24px 24px;
+  mask-image: linear-gradient(110deg, transparent 5%, black);
+}
+.hero > div, .core article, .support > div, .levels > div, .guide > section:first-child, .invite > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 7vw, 8rem);
+}
+.hero > div {
+  grid-template-columns: 46% 54%;
+  gap: 0;
+  min-height: min(100svh, 64rem);
+  padding-block: clamp(8.75rem, 15vh, 11rem) clamp(3rem, 6vh, 5rem);
+}
+.intro { display: flex; flex-direction: column; align-items: flex-start; position: relative; z-index: 1 }
+.stamp {
+  display: inline-block;
+  font: 600 clamp(.72rem, 1vw, .9rem)/1.4 var(--font-plex-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  background: linear-gradient(100deg, var(--sunrise), var(--amber));
+  padding: .48em .95em;
+  border-radius: .48em;
+  color: var(--ocean);
+  transform: rotate(-4deg);
+  margin-bottom: clamp(1.2rem, 2vw, 2rem);
+}
+.intro h1 {
+  font-size: clamp(3rem, min(6.32vw, 10.65vh), 7rem);
+  letter-spacing: -.065em;
+  line-height: 1.035;
+  font-weight: 650;
+}
+.intro h1 > span { display: block; overflow: clip; padding: .04em .1em .12em .01em; margin: -.04em -.1em -.12em -.01em }
+.intro h1 > span > span { display: inline-block }
+.intro h1 > span:last-child { color: var(--sky) }
+.intro p[data-copy], .core article > div:first-child > p:last-of-type,
+.support article p, .levels p:not(.kicker), .guide p:not(.kicker), .objectives li {
+  font-size: clamp(1rem, 1.25vw, 1.19rem);
+  line-height: 1.65;
+}
+.intro p[data-copy] { max-width: 42ch; margin-top: clamp(1.65rem, 3.3vh, 2.4rem); color: #d6e6fa }
+.actions, .next, .back { display: flex; align-items: center; font-weight: 550; font-size: .95rem }
+.actions { gap: 1.4rem; flex-wrap: wrap; margin-top: clamp(1.35rem, 3vh, 2rem) }
+.actions a + a { text-decoration: underline; text-underline-offset: .36em; text-decoration-color: var(--sky) }
+.back, .next { gap: .65rem; min-height: 44px }
+.back { margin-bottom: 1.3rem }
+.next svg, .back svg { width: 1.2em }
+.next:hover, .actions a + a:hover, .back:hover { color: var(--sky) }
+.hero[data-course] > div { min-height: min(90svh, 58rem) }
+.hero[data-course="robotics"] {
+  background: radial-gradient(ellipse 42% 68% at 27% 53%, #3274ff, #123bbc 60%, #0b2a83);
+}
+.hero[data-course="robotics"] > div { grid-template-columns: 54% 46% }
+.hero[data-course="robotics"] .intro { grid-area: 1 / 2; padding-left: 5% }
+.hero[data-course="robotics"] h1 { font-size: clamp(3rem, 8.1vw, 8.2rem) }
+.hero[data-course="robotics"] h1 span, .hero[data-course="stem"] h1 span:last-child { color: var(--cloud) }
+.hero[data-course="stem"] { background: linear-gradient(125deg, #061426 15%, #0a334a, #104998) }
+.hero[data-course="stem"] h1 { font-size: clamp(3rem, 7.85vw, 8rem) }
+.hero[data-course="stem"] h1 > span:first-child { color: var(--sky) }
+.studio { display: grid; justify-items: center; gap: 1.3rem }
+.stage { width: 100%; aspect-ratio: 700/550; position: relative; isolation: isolate }
+.orbits, .poster { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; color: #66cfff; z-index: -1 }
+.poster svg { position: absolute; inset: 0; margin: auto; filter: drop-shadow(0 10px 18px #00163770) }
+.poster:not([data-focus]) svg { width: 39%; height: auto }
+.poster:not([data-focus]) svg:nth-child(1) { inset: 12% auto auto 0; transform: rotate(-12deg) }
+.poster:not([data-focus]) svg:nth-child(2) { width: 71% }
+.poster:not([data-focus]) svg:nth-child(3) { inset: auto 0 13% auto; transform: rotate(15deg) }
+.controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  padding: .25rem;
+  background: #061931d9;
+  box-shadow: inset 0 0 0 1px #bdeaff4a;
+  border-radius: 3rem;
+  font: 500 .88rem/1.15 var(--font-inter);
+}
+.controls button { min-height: 44px; min-width: 44px; padding: 0 1.2em; border-radius: 2rem; transition: background .25s, color .25s }
+.controls button:hover { background: #1e467e }
+.controls [aria-pressed=true] { background: var(--sky); color: var(--ocean) }
+.controls button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px }
+.controls button:active svg { transform: scale(.9) }
+.hero p[data-copy] { text-wrap: pretty }
+.hero[data-course="ai"] .stage { background: radial-gradient(ellipse closest-side, #1878bd66, transparent) }
+.controls button svg { width: 1.15rem; margin: auto }
+.hero[data-course] .studio:has(.controls:not([hidden])) { grid-template-rows: auto 3.25rem }
+@media (prefers-reduced-motion: no-preference) {
+  .orbits { animation: unfold .95s var(--ease-emphasized) }
+  .topics details[open] p { animation: reveal .36s ease-out }
+}
+@keyframes unfold { from { transform: rotate(-22deg) scale(.8); opacity: 0 } }
+@keyframes reveal { from { transform: translateY(-7px); opacity: 0 } }
+
+/* Interactive classroom examples */
+.core, .levels, .guide { background: var(--cloud); color: var(--ocean) }
+.core article, .support, .levels, .guide > section:first-child, .projects, .invite {
+  padding-block: clamp(4.5rem, 7.5vw, 8rem);
+}
+.core article + article { border-top: 1px solid #c0d0e6 }
+.core article + article > div:first-child { grid-area: 1 / 2 }
+.kicker {
+  font: 500 clamp(.72rem, 1vw, .9rem)/1.55 var(--font-plex-mono);
+  text-transform: uppercase;
+  letter-spacing: .095em;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.5rem;
+}
+.kicker::before { content: ""; flex: none; width: 2.4rem; height: 2px; background: var(--sunrise) }
+.core h2, .support h2, .levels h2, .guide h2:not(.kicker), .invite h2 {
+  font-size: clamp(2.5rem, 4.6vw, 4.8rem);
+  font-weight: 600;
+  letter-spacing: -.072em;
+  line-height: 1.08;
+}
+.core em, .support em, .levels em, .guide em, .invite em { font-style: normal; color: var(--royal) }
+.core article > div:first-child > p:last-of-type, .levels div > p:not(.kicker) { color: var(--slate); margin-top: 1.35rem; max-width: 49ch }
+.core a, .support a { margin-top: 2rem }
+.lab {
+  position: relative;
+  isolation: isolate;
+  color: var(--cloud);
+  background: radial-gradient(ellipse at 40% 10%, #184799, transparent 80%), var(--ocean);
+  padding: clamp(1.6rem, 3.2vw, 3.2rem);
+  border-radius: 2rem;
+  box-shadow: 0 1rem 3rem #0a296117;
+}
+.core article + article .lab { background: linear-gradient(140deg, #113658, #071528 80%) }
+.readout, .lab label { display: flex; align-items: center; justify-content: space-between; gap: .5rem }
+.readout span { font: 500 .8rem/1.4 var(--font-plex-mono); text-transform: uppercase; letter-spacing: .1em }
+.lab output, .support h3, .levels h3, .projects article h3 {
+  font: 550 clamp(1.45rem, 2.15vw, 2.25rem)/1.2 var(--font-sora);
+  letter-spacing: -.05em;
+}
+.lab svg { width: 100%; margin-block: 1.5rem; max-height: 13rem }
+.lab text { font: 500 16px var(--font-plex-mono); text-anchor: middle; fill: white }
+.lab b { color: var(--sky) }
+.lab input { width: 100%; height: 44px; accent-color: var(--sky); cursor: ew-resize }
+.lab p { color: #d6e6fa; font-size: .95rem; min-height: 4.95em }
+.support, .invite { background: var(--ocean); color: var(--cloud) }
+.support em, .invite em { color: var(--sky) }
+.support article { position: relative; padding-left: 4.75rem }
+.support article svg { position: absolute; left: 0; top: 0; color: var(--sky); width: 3.25rem; height: 3.25rem }
+.support article + article { border-top: 1px solid #475569; margin-top: 2rem; padding-top: 2rem }
+.support article + article svg { top: 2rem }
+.support article p { color: #d6e6fa; margin-top: .8rem }
+.levels > div { align-items: start }
+.levels li { display: flex; gap: 1.6rem; padding-block: 1.7rem; border-top: 1px solid #b4c6e2 }
+.levels li > span { font: 500 1rem var(--font-plex-mono); color: #174eda; padding-top: .35rem }
+.levels li strong { font-weight: 600; color: var(--ocean) }
+.levels li p:not(.kicker) { margin-top: .55rem }
+
+/* Subject guides */
+.guide > section:first-child { align-items: start }
+.objectives ul { margin-top: 2rem }
+.objectives li { display: flex; align-items: flex-start; gap: .9rem; margin-top: 1rem; color: var(--slate) }
+.objectives li svg { flex: none; color: var(--royal); width: 1.2em; margin-top: .2rem }
+.topics details, .topics article { border-top: 1px solid #b7cae6; padding: 1.3rem 0 }
+.topics details:last-child { border-bottom: 1px solid #b7cae6 }
+.topics summary, .topics h3 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font: 550 clamp(1.15rem, 1.6vw, 1.65rem)/1.3 var(--font-sora);
+  letter-spacing: -.046em;
+}
+.topics summary { cursor: pointer; list-style: none; min-height: 44px }
+.topics summary::-webkit-details-marker { display: none }
+.topics summary svg { margin-left: auto; flex: none; transition: transform .3s }
+.topics details[open] svg { transform: rotate(45deg) }
+.topics details[open] summary, .topics summary:hover { color: #174eda }
+.topics span { font: 500 .9rem var(--font-plex-mono); color: #174eda }
+.guide .topics p { margin-top: .8rem; color: var(--slate); font-size: clamp(.98rem, 1.15vw, 1.1rem) }
+.topics strong { color: #174eda; margin-right: .2rem; font-weight: 650 }
+.guide[data-course="robotics"] > section:first-child { grid-template-columns: 40% 1fr }
+.guide[data-course="robotics"] .topics { grid-area: 2 / 1 / auto / -1 }
+.guide[data-course="robotics"] .objectives { grid-column: 1/-1; display: grid; grid-template-columns: 40% 1fr; gap: 0 8% }
+.guide[data-course="robotics"] .objectives ul { grid-area: 1 / 2 / 3; margin: 0 }
+.guide[data-course="robotics"] .objectives li:first-child { margin: 0 }
+.guide[data-course="robotics"] .topics article { display: grid; grid-template-columns: 30% 1fr 1fr; gap: 4%; padding: 2rem 0; align-items: start }
+.guide[data-course="robotics"] .topics p { margin: 0 }
+.guide[data-course="robotics"] .topics h3 { align-items: baseline; gap: 1.5rem }
+.guide[data-course="robotics"] .topics span { font: 500 clamp(1.5rem, 2.5vw, 2.7rem)/1 var(--font-sora); letter-spacing: -.08em }
+.guide[data-course="stem"] > section:first-child { grid-template-columns: 1.2fr 1fr }
+.guide[data-course="stem"] .objectives { grid-area: 1 / 2 }
+.guide[data-course="stem"] .topics { padding: clamp(1.5rem, 3vw, 3rem); background: var(--ocean); border-radius: 2rem; color: var(--cloud) }
+.guide[data-course="stem"] .topics article { border-color: #345274 }
+.guide[data-course="stem"] .topics span, .guide[data-course="stem"] strong { color: var(--sky) }
+.guide[data-course="stem"] .topics p { color: #d6e6fa }
+.projects { background: var(--ice) }
+.projects > div { display: grid; grid-template-columns: 1.14fr 1fr 1fr; gap: 3rem }
+.projects article { border-top: 2px solid var(--royal); padding-top: 1.5rem }
+.projects article p { color: var(--slate); margin-top: 1rem }
+.skills { grid-column: 1/-1; display: flex; align-items: center; gap: 1.5rem 3rem; flex-wrap: wrap }
+.skills .kicker { margin: 0 }
+.skills ul { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem }
+.skills li { display: inline-flex; align-items: center; gap: .55rem }
+.skills li::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: var(--royal) }
+.skills li { font-weight: 500; padding: .45rem 0; font-size: .95rem }
+.invite > div { grid-template-columns: 1fr auto }
+.invite { background: radial-gradient(ellipse at 90% 100%, #123f89, transparent 62%), var(--ocean) }
+.next { margin-top: 1rem; justify-content: center }
+
+@media (max-width: 65rem) {
+  .hero > div { min-height: auto }
+  .actions { gap: 1rem; font-size: .875rem }
+  .projects > div { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .projects h2 { grid-column: 1/-1 }
+  .hero[data-course] > div { min-height: auto }
+}
+@media (max-width: 57rem) {
+  .hero, .hero[data-course="robotics"] { background: radial-gradient(ellipse 80% 44% at 50% 73%, #144c9b, transparent 98%), var(--ocean) }
+  .hero > div, .hero[data-course="robotics"] > div, .core article, .support > div, .levels > div,
+  .guide[data-course] > section:first-child, .invite > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    max-width: 41rem;
+  }
+  .hero > div { padding-block: 7.8rem 3rem; gap: 1.25rem }
+  .intro, .hero[data-course="robotics"] .intro { grid-area: auto; padding: 0; text-align: center; align-items: center }
+  .intro h1, .hero[data-course="stem"] h1, .hero[data-course="robotics"] h1 { font-size: clamp(2.5rem, 9.2vw, 4.6rem) }
+  .hero:not([data-course]) h1 > span { display: inline-block; padding: .06em .09em; margin: -.06em 0 }
+  .hero:not([data-course]) h1 { font-size: min(9.2vw,4.2rem); text-wrap: wrap; max-width: 9.3em }
+  .intro p[data-copy] { margin-top: 1.35rem; max-width: 50ch }
+  .actions { justify-content: center; margin-top: 1.2rem }
+  .back { margin-top: -1.4rem; margin-bottom: .9rem }
+  .studio { gap: .5rem; width: min(100%, 29rem); margin: auto }
+  .core article + article > div:first-child, .guide[data-course="stem"] .objectives { grid-area: auto }
+  .lab svg { max-height: 10rem }
+  .support h2 { max-width: 12ch }
+  .guide[data-course="robotics"] .objectives { display: block }
+  .guide[data-course="robotics"] .objectives ul { margin-top: 1.5rem }
+  .guide[data-course="robotics"] .topics article { display: block; padding-block: 1.6rem }
+  .guide[data-course="robotics"] .topics p { margin-top: 1rem }
+  .invite > div > div { justify-self: start }
+}
+@media (max-width: 40rem) {
+  .hero > div { padding-block: 7.4rem 2.25rem }
+  .intro h1, .hero[data-course="stem"] h1, .hero[data-course="robotics"] h1 { font-size: 13vw }
+  .actions { gap: .8rem }
+  .actions a:first-child { padding-inline: 1.1em; gap: .5em }
+  .controls button { padding: 0 .9em }
+  .core h2, .support h2, .levels h2, .guide h2:not(.kicker), .invite h2 { font-size: min(10.7vw, 3.4rem) }
+  .core article, .support, .levels, .guide > section:first-child, .projects, .invite { padding-block: 3.5rem }
+  .core article, .support > div, .levels > div, .projects > div { gap: 2rem }
+  .projects > div { grid-template-columns: minmax(0, 1fr) }
+  .levels li { gap: 1rem }
+  .lab { border-radius: 1.4rem; padding: 1.2rem }
+  .lab p { min-height: 0; font-size: .9rem }
+  .lab text { font-size: 18px }
+  .support article { padding-left: 0 }
+  .support article svg { position: static; width: 2.5rem; height: 2.5rem; margin-bottom: 1rem }
+  .skills li { font-size: .875rem; padding: .35rem 0 }
+  .skills { gap: 1rem }
+  .guide[data-course="stem"] .topics { padding: 1.5rem 1.2rem .3rem }
+}

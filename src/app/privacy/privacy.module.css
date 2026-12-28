@@ -1,0 +1,21 @@
+.privacy { background: var(--cloud); color: var(--ocean) }
+.privacy header {
+  padding-block: clamp(8rem,12vw,12rem) clamp(3rem,6vw,6rem);
+  background: radial-gradient(ellipse at 80% 120%, #124792, transparent 65%), var(--ocean);
+  color: var(--cloud);
+}
+.privacy header > div,.privacy article { max-width: 71rem }
+.privacy h1 { margin: 1rem 0; font: 650 clamp(2.6rem,7.6vw,7rem)/1.08 var(--font-sora); letter-spacing: -.06em }
+.privacy h1 span { color: var(--sky) }
+.privacy header p:last-child { max-width: 51ch; line-height: 1.6; color: var(--ice); font-size: clamp(1rem,1.6vw,1.35rem) }
+.privacy article { padding-block: 1rem 5rem }
+.privacy section { display: grid; grid-template-columns: 32% 61%; justify-content: space-between; padding-block: clamp(2rem,4vw,4rem); border-bottom: 1px solid #cddae9 }
+.privacy h2 { font: 600 clamp(1.45rem,2vw,2rem)/1.23 var(--font-sora); letter-spacing: -.045em }
+.privacy h2 span { display: flex; align-items: center; gap: .65rem; margin-bottom: .6rem; color: #204ed0; font: 500 .9rem/1.4 var(--font-plex-mono) }
+.privacy article p { color: var(--slate); max-width: 66ch; line-height: 1.72; font-size: clamp(1rem,1.25vw,1.12rem) }
+.privacy h2 span::before { content: ""; width: 1.9rem; height: 2px; background: var(--sunrise) }
+.privacy article p + p,.privacy aside p { margin-top: 1rem }
+.privacy aside { margin-block: 2rem; padding: clamp(1.4rem,3vw,2.6rem); background: var(--ice); border-radius: 1.5rem }
+@media (max-width: 48rem) {
+  .privacy section { grid-template-columns: 1fr; gap: 1rem }
+}

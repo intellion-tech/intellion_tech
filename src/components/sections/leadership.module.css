@@ -1,0 +1,23 @@
+.people { background: var(--cloud); color: var(--ocean); padding-block: var(--space-section-compact) }
+.leaders { display: grid; grid-template-columns: 42% 1fr; align-items: center; gap: 5%; margin-bottom: 3rem }
+.leaders span { color: var(--royal) }
+.people h2 { font-size: clamp(2.15rem,4.6vw,4.8rem); line-height: 1.06; font-weight: 600; letter-spacing: -.065em }
+.leaders dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; padding-block: 1rem; border-bottom: 1px solid var(--border-subtle) }
+.leaders dt,.people h4 { font: 550 clamp(1.1rem,1.4vw,1.45rem)/1.22 var(--font-sora); letter-spacing: -.04em }
+.leaders dd,.role { font-size: .92rem; font-weight: 550; color: #174acb }
+.people h3 { font-size: clamp(1.6rem,2.4vw,2.45rem); font-weight: 550; letter-spacing: -.05em }
+.advisors { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3%; margin-top: 1.4rem }
+.portrait { position: relative; aspect-ratio: 1.4; overflow: clip; border-radius: 1.35rem; background: var(--ice) }
+.role { margin: 1.25rem 0 .4rem; font: 500 .8rem/1.4 var(--font-plex-mono); text-transform: uppercase; letter-spacing: .08em }
+.people h4 + p { margin-top: .75rem; font-size: clamp(.95rem,1vw,1.04rem); color: var(--slate); max-width: 48ch }
+@media(max-width:64rem) {
+  .leaders dl > div { display: block }
+  .leaders dd { margin-top: .35rem }
+  .portrait { aspect-ratio: 1 }
+}
+@media(max-width:45rem) {
+  .leaders { display: block; margin-bottom: 2rem }
+  .leaders dl { margin-top: 1rem }
+  .advisors { grid-template-columns: 1fr; gap: 2rem }
+  .portrait { aspect-ratio: 1.42 }
+}
