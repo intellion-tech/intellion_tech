@@ -32,8 +32,8 @@ function Form({ demo = false }: { demo?: boolean }) {
   const last = step === steps.length - 1;
 
   useEffect(() => {
-    if (focus) panel.current?.querySelector<HTMLElement>("#" + focus.id)?.focus();
-  }, [focus]);
+    if (focus && !pending) panel.current?.querySelector<HTMLElement>("#" + focus.id)?.focus();
+  }, [focus, pending]);
 
   function go(index: number) {
     setStep(index);
@@ -70,13 +70,17 @@ function Form({ demo = false }: { demo?: boolean }) {
     try {
       const result = await submitEnquiry(data);
       if (result.errors) showErrors(result.errors);
-      else if (result.error) setError(result.error);
+      else if (result.error) {
+        setError(result.error);
+        setFocus({ id: "saveError" });
+      }
       else if (result.stored) {
         setSaved(result.synthetic ? "synthetic" : "local");
         setFocus({ id: "receipt" });
       }
     } catch {
       setError("We couldn’t confirm that your request was saved. Check your connection and try again.");
+      setFocus({ id: "saveError" });
     } finally {
       lock.current = false;
       setPending(false);
@@ -181,7 +185,7 @@ function Form({ demo = false }: { demo?: boolean }) {
             </div>
           </fieldset>
           {Object.values(errors).some(Boolean) && <p className="sr-only" role="alert">Check the highlighted fields before continuing.</p>}
-          {error && <p role="alert" className={styles.issue}>{error}</p>}
+          {error && <p id="saveError" tabIndex={-1} role="alert" className={styles.issue}>{error}</p>}
           <div className={styles.actions}>
             {step > 0 && <button type="button" onClick={() => go(step-1)} disabled={pending}><ArrowLeft /> Back</button>}
             <button type="submit" className="horizon-button" disabled={pending}>

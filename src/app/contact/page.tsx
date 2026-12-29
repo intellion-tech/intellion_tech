@@ -1,26 +1,25 @@
 import { EditorialMotion } from "@/components/layout/editorial-motion";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { SearchStructuredData } from "@/components/layout/search-structured-data";
 import { HomeFooter } from "@/components/sections/home-story";
 import { EnquiryForm } from "./enquiry-form";
 import { Greeting } from "./greeting";
 import styles from "./contact.module.css";
 
-export const metadata: Metadata = {
-  title: "Contact | School Enquiry | Intellion Tech",
-  description: "Request an AI and robotics demonstration for your school or discuss practical technology training for your institution.",
-};
+export const metadata = pageMetadata("/contact");
 
 export default function ContactPage() {
   return (
     <>
+      <SearchStructuredData path="/contact" />
       <EditorialMotion className={styles.contact}>
         <div className={`horizon-width ${styles.content}`}>
           <div className={styles.hero}>
             <p data-stamp className={styles.tag}>Get in touch</p>
             <h1 data-line>Let&apos;s Build the <span>Future Together<b>.</b></span></h1>
             <p data-copy className={styles.lead}>
-              Tell us about your school and discover how Intellion Tech can introduce
-              practical technology education to your students.
+              Tell us about your institution and the AI and robotics training you’d like to offer.
+              We’ll use your location and learning goals to discuss what’s possible.
             </p>
             <Greeting />
           </div>

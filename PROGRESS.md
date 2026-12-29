@@ -2,7 +2,49 @@
 
 ## Current Checkpoint
 
-**Phase 15 complete. Neon enquiry storage verified through the local contact form.**
+**Gallery complete at `/gallery`. The current revision includes Phases 16–18 and the Gallery. Deployment and hosted database migration remain separate steps.**
+
+## Gallery — Exhibition photography
+
+- Added Gallery between For Institutions and Innovation in the desktop menu, mobile menu and footer. Included page metadata, breadcrumbs and a sitemap entry.
+- Added the 13 supplied exhibition photos. The user confirmed the event setting and both institutional and guardian permissions for all five photos with identifiable students. Captions and descriptions omit names, dates and locations. The page includes a permission note.
+- Added responsive thumbnails and a full-screen viewer with previous, next and close controls. Arrow keys, Home, End and Escape work within the selected collection. Focus returns to the opener. All and Events show 13 photos, Projects shows eight and Robotics shows four. Training and AI have empty states.
+- Verified in local Chrome with Playwright at ten widths from 320 to 1920 px. Checked navigation order, responsive layout, filters, image decoding, keyboard and emulated touch controls, reduced motion and the sitemap. Axe reported no violations for the gallery, empty state or viewer on desktop or emulated mobile.
+- TypeScript, ESLint, all eight enquiry tests and the production build passed. The previous Lighthouse results cover only the ten routes measured before this addition.
+
+## Phase 18 follow-up — Mobile loading performance
+
+- Reduced initial font, script and image transfers. The two homepage robots share responsive AVIF stills. The interactive 3D models, animation timelines and WebP gestures are unchanged. Self-hosted production builds now include Brotli-compressed JS and CSS alongside their original files.
+- Three local Lighthouse runs per page measured median LCP from 1.969 to 2.441 seconds. Home improved from 3.30 to 2.392 seconds. The first homepage run took 2.592 seconds, the only miss among 30 visits. Median performance scores were 98–99. Accessibility, best practices and SEO scored 100 on every run.
+- Verified phone, tablet and desktop entrances, six live 3D scenes, motion and navigation controls, classroom photos with JavaScript disabled, all five mobile journey stages, reduced motion and image failure recovery. The production build, TypeScript, ESLint, eight enquiry tests, compression checks and desktop/mobile axe checks passed.
+- See the [performance report](PERFORMANCE_SECURITY_REPORT.md#mobile-retest) and [30 Lighthouse results](docs/mobile-lighthouse.csv). These are local lab measurements. Real-device and field performance remain unverified. No push or deployment.
+
+## Phase 18 — Performance, defensive security and database quality
+
+- Optimized robot geometry and shared finishes, program shadows, chip textures, scene visibility, mobile entrances, image formats, font loading and the desktop Programs menu. Removed three unused dependencies. Chrome verified all six WebGL scenes, manual pause and resume, route cleanup, context restoration and illustrated fallbacks.
+- Added explicit production storage configuration, stronger validation and focus handling, a 32 KiB action limit, security headers, bounded Neon requests and insert confirmation without inbox read access. [Migration 002](db/migrations/002_enquiry_limits.sql) adds rate limits across workers to the existing `public.intellion_school_enquiries` table.
+- Tested the Server Action and Neon driver with a local transport to isolated PostgreSQL 19. All 133 synthetic rows had distinct fingerprints and consent. Concurrent retries produced one row. Tested unavailable storage, interrupted requests, oversized bodies, reused contact details and restricted writer permissions. No hosted branch or real enquiry was accessed. Review the runtime role and migration on a development branch before any approved rollout.
+- The initial mobile Lighthouse audit measured 91–98 performance and 100 accessibility, best practices and SEO across all ten public pages. Homepage transfer fell about 60% and median LCP improved from the 7.18 s baseline to 3.30 s. Nine pages exceeded 2.5 s before the mobile follow-up. Separate scripted sessions measured 80 ms INP on Home and Contact. These results are local lab measurements.
+- TypeScript, ESLint, eight enquiry tests, production build, dependency audit and desktop/mobile axe checks passed. See [PERFORMANCE_SECURITY_REPORT.md](PERFORMANCE_SECURITY_REPORT.md) for route measurements, test scope, limitations and follow-up. No push or deployment.
+
+## Phase 17 — Technical SEO and search optimization
+
+- Added unique metadata, canonical URLs and branded sharing cards across ten public routes, with Organization, WebSite, BreadcrumbList and Service structured data. Updated on-page descriptions to reflect practical AI, robotics and STEM education for educational institutions in Pakistan.
+- Centralized indexing policy, added a generated sitemap and robots.txt, and created a branded 404. The former school partnership URL now returns a 308 to the institutional partnership page. Moved useful school partnership FAQ material to the destination and updated internal links.
+- Chrome verified all ten routes with JavaScript and WebGL disabled, including metadata, JSON-LD syntax, 29 unique internal links, social assets, the legacy redirect and the 404. Verified indexable and Vercel preview build settings and the development noindex header.
+- Production build, TypeScript, ESLint and all five isolated enquiry tests passed. Configuration and Search Console steps are in [SEO_REPORT.md](SEO_REPORT.md).
+
+## Phase 16 — Creative refinement and motion
+
+- Reviewed the existing pages and studied the reference on desktop and phone. Retained the original robot geometry, the six homepage sections and the Future Horizon palette. The program journey, partnership FAQs and exhibition remain on dedicated routes.
+- Refined typography, section spacing, classroom photography, buttons and the institutional FAQ. The floating header has a sliding current-page indicator and an updated touch menu. Leadership groups now follow a consistent heading hierarchy.
+- The robot uses a local frame clock for blinking and breathing, follows the cursor across the hero, and settles after waving. Adjusted reflections, contact shadows and portal lighting. Fixed a breakpoint change that could leave desktop animation offsets on the phone layout.
+- Shared GSAP motion covers title entrances, image masks, staggered content and desktop parallax. Production navigation uses Next.js links and progressive view transitions in supporting browsers. The existing development-only document navigation workaround remains. Native scrolling, history restoration, reduced motion and lighter phone and WebGL fallback presentations are preserved.
+- Captured before and after full pages for all 11 public routes at 1440 × 900, 768 × 1024 and 390 × 844 with reduced motion. All 33 production views returned HTTP 200 without horizontal overflow. Baselines came from the development server and can include its debug indicator. Separate WebGL frames show activation, assembly, greeting, headline reveal and the scroll into About.
+- Chrome and Playwright checks covered replay, skipping, pause and resume, reverse scrolling, model selection, the journey controls, the exhibition, FAQ and keyboard and touch navigation. Verified production transitions within one document and Back returning to the previous scroll position. Axe reported no WCAG 2.0/2.1 A or AA violations in the tested desktop and narrow layouts. These checks used browser emulation and software WebGL, not physical-device performance measurements.
+- TypeScript, ESLint, production build and five isolated enquiry tests passed. Neon integration and configuration were preserved. No live enquiry was submitted during this phase.
+
+## Earlier project setup
 
 - Local Git repository initialized on `main` and linked to `origin` at `https://github.com/intellion-tech/intellion_tech.git`. The remote had no branches at connection time. No commits or pushes were performed.
 - Environment files, private enquiry records, Neon local configuration, build output and dependencies are excluded by `.gitignore`.

@@ -14,8 +14,9 @@ type Props = { exploded: boolean; reduced: boolean };
 function circuitTexture(surface: "lid" | "board" | "core") {
   const lid = surface === "lid";
   const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 768;
+  canvas.width = canvas.height = surface === "core" ? 256 : 512;
   const ctx = canvas.getContext("2d")!;
+  ctx.scale(canvas.width / 768, canvas.height / 768);
   ctx.translate(384, 384);
   const fill = ctx.createLinearGradient(-360, -300, 340, 290);
   fill.addColorStop(0, lid ? "#237bff" : "#0f426e");
@@ -24,7 +25,7 @@ function circuitTexture(surface: "lid" | "board" | "core") {
   ctx.fillRect(-384, -384, 768, 768);
   ctx.strokeStyle = "#8cedff";
   ctx.lineWidth = 3;
-  for (let quarter = 0; quarter < 4; quarter++) {
+  for (let quarter = 0; surface !== "core" && quarter < 4; quarter++) {
     ctx.rotate(Math.PI / 2);
     for (let pin = -7; pin <= 7; pin++) {
       const x = pin * 40;
@@ -76,9 +77,7 @@ function circuitTexture(surface: "lid" | "board" | "core") {
   return map;
 }
 
-function Traces({ size, y, surface = "board" }: { size: number; y: number; surface?: "lid" | "board" | "core" }) {
-  const map = useMemo(() => circuitTexture(surface), [surface]);
-  useEffect(() => () => map.dispose(), [map]);
+function Traces({ size, y, map }: { size: number; y: number; map: CanvasTexture }) {
   return (
     <mesh rotation-x={-Math.PI / 2} position-y={y}>
       <planeGeometry args={[size, size]} />
@@ -124,6 +123,14 @@ function Contacts({ size, y, vertical = false }: { size: number; y: number; vert
 
 function Processor({ exploded, reduced }: Props) {
   const { gl, viewport, invalidate } = useThree();
+  const maps = useMemo(() => ({
+    board: circuitTexture("board"),
+    core: circuitTexture("core"),
+    lid: circuitTexture("lid"),
+  }), []);
+  useEffect(() => () => {
+    for (const map of Object.values(maps)) map.dispose();
+  }, [maps]);
   const body = useRef<Group>(null);
   const lid = useRef<Group>(null);
   const base = useRef<Group>(null);
@@ -171,26 +178,26 @@ function Processor({ exploded, reduced }: Props) {
         <Plate size={4.08} height={.26} y={-.05} color="#587ca7" />
         <Plate size={4.1} height={.055} y={-.07} color={horizon.sky} lit />
         <Plate size={3.98} height={.11} y={.116} color="#173251" />
-        <Traces size={3.86} y={.173} />
+        <Traces size={3.86} y={.173} map={maps.board} />
         <Contacts size={3.78} y={.19} />
         <Plate size={2.84} y={.2} height={.07} color="#061c34" />
         <Plate size={2.66} y={.245} height={.025} color={horizon.sky} lit />
-        <Traces size={2.6} y={.26} surface="core" />
+        <Traces size={2.6} y={.26} map={maps.core} />
       </group>
       <Plate size={3.54} height={.22} y={.015} color="#163653" />
       <Plate size={3.56} height={.044} y={0} color="#5af5ff" lit />
-      <Traces size={3.43} y={.127} />
+      <Traces size={3.43} y={.127} map={maps.board} />
       <Contacts size={3.1} y={.14} />
       <Plate size={2.28} y={.17} height={.075} color="#9bceff" />
       <Plate size={2.08} y={.22} height={.035} color="#2bcfff" lit />
-      <Traces size={2.02} y={.24} surface="core" />
+      <Traces size={2.02} y={.24} map={maps.core} />
       <group ref={lid} position-y={.4}>
         <Plate size={2.8} y={.06} height={.28} color="#131f40" />
         <Contacts size={2.78} y={.073} vertical />
         <Plate size={2.85} y={.219} height={.08} color="#c2deff" />
         <Plate size={2.69} y={.264} height={.042} color="#7ffaff" lit />
         <Plate size={2.58} y={.32} height={.09} color="#224fbc" />
-        <Traces size={2.49} y={.367} surface="lid" />
+        <Traces size={2.49} y={.367} map={maps.lid} />
       </group>
     </group>
   );

@@ -1,21 +1,29 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "@/components/ui/site-link";
 import { usePathname } from "next/navigation";
-import { Dialog } from "@base-ui/react/dialog";
-import { Menu } from "@base-ui/react/menu";
 import { ArrowUpRight, ChevronDown, Menu as MenuIcon, X } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { Wordmark } from "@/components/layout/wordmark";
 import { navigationItems, partnerLink } from "@/config/navigation";
-import { cn } from "@/lib/utils";
+import { cx } from "class-variance-authority";
 import { isCurrentPath } from "@/lib/navigation";
 import type { NavigationItem } from "@/types/navigation";
 
+const DesktopProgramMenu = lazy(() => import("./desktop-program-menu"));
 const desktopLinkClass = "group island-link";
 
 function DesktopNavigation({ pathname }: { pathname: string }) {
+  // Keep a working server-rendered link until the desktop dropdown is available.
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const width = matchMedia("(min-width: 64rem)");
+    const sync = () => setWide(width.matches);
+    sync();
+    width.addEventListener("change", sync);
+    return () => width.removeEventListener("change", sync);
+  }, []);
   const nav = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const menu = nav.current!;
@@ -34,7 +42,7 @@ function DesktopNavigation({ pathname }: { pathname: string }) {
       <nav ref={nav} aria-label="Primary navigation">
         <ul className="flex items-center gap-1">
           {navigationItems.map((item) => {
-            const active = isCurrentPath(pathname, item.href) || (pathname === "/for-schools" && item.href === "/for-institutions");
+            const active = isCurrentPath(pathname, item.href);
 
             if (!("children" in item)) {
               return (
@@ -51,46 +59,19 @@ function DesktopNavigation({ pathname }: { pathname: string }) {
               );
             }
 
+            const overview = (
+              <Link href={item.href} className={desktopLinkClass} data-active={active}
+                aria-current={active ? "page" : undefined}>
+                {item.label}<ChevronDown className="size-3.5" aria-hidden="true" />
+              </Link>
+            );
             return (
               <li key={item.href}>
-                <Menu.Root>
-                  <Menu.Trigger
-                    aria-current={active ? "page" : undefined}
-                    data-active={active}
-                    className={desktopLinkClass}
-                  >
-                    {item.label}
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="size-3.5 transition-transform duration-base group-data-[popup-open]:rotate-180"
-                    />
-                  </Menu.Trigger>
-                  <Menu.Portal>
-                    <Menu.Positioner
-                      align="start"
-                      sideOffset={10}
-                      className="z-[70] outline-none"
-                    >
-                      <Menu.Popup className="min-w-72 rounded-3xl border border-border bg-ocean p-2 text-cloud shadow-overlay transition-[opacity,transform] duration-fast data-starting-style:-translate-y-1 data-starting-style:opacity-0 data-ending-style:-translate-y-1 data-ending-style:opacity-0">
-                        <DropdownLink
-                          href={item.href}
-                          label="Programs overview"
-                          description="View all learning pathways."
-                          pathname={pathname}
-                        />
-                        {item.children.map((child) => (
-                          <DropdownLink
-                            key={child.href}
-                            href={child.href}
-                            label={child.label}
-                            description={child.description}
-                            pathname={pathname}
-                          />
-                        ))}
-                      </Menu.Popup>
-                    </Menu.Positioner>
-                  </Menu.Portal>
-                </Menu.Root>
+                {wide ? (
+                  <Suspense fallback={overview}>
+                    <DesktopProgramMenu item={item} pathname={pathname} active={active} />
+                  </Suspense>
+                ) : overview}
               </li>
             );
           })}
@@ -99,7 +80,7 @@ function DesktopNavigation({ pathname }: { pathname: string }) {
       <Link
         href={partnerLink.href}
         aria-current={isCurrentPath(pathname, partnerLink.href) ? "page" : undefined}
-        className={cn(buttonVariants({ variant: "partnership", size: "default" }), "island-cta rounded-full")}
+        className={cx(buttonVariants({ variant: "partnership", size: "default" }), "island-cta rounded-full")}
       >
         {partnerLink.label} <ArrowUpRight aria-hidden="true" />
       </Link>
@@ -107,46 +88,21 @@ function DesktopNavigation({ pathname }: { pathname: string }) {
   );
 }
 
-function DropdownLink({
-  href,
-  label,
-  description,
-  pathname,
-}: {
-  href: string;
-  label: string;
-  description?: string;
-  pathname: string;
-}) {
-  const active = pathname === href;
-
-  return (
-    <Menu.LinkItem
-      closeOnClick
-      href={href}
-      render={<Link href={href} />}
-      aria-current={active ? "page" : undefined}
-      data-active={active}
-      className="flex cursor-pointer flex-col border-l-2 border-transparent px-4 py-3 outline-none transition-colors duration-fast data-[highlighted]:border-royal data-[highlighted]:bg-royal/10 data-[active=true]:border-royal"
-    >
-      <span className="font-heading text-sm font-medium text-cloud">{label}</span>
-      {description ? (
-        <span className="mt-1 text-caption text-muted-foreground">{description}</span>
-      ) : null}
-    </Menu.LinkItem>
-  );
-}
-
 function MobileNavigation({ pathname }: { pathname: string }) {
-  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [mounted, setMounted] = useState(false);
   const [programsOpen, setProgramsOpen] = useState(false);
+
+  // Mount once on first use. Keep the links visible during the slide out.
+  useLayoutEffect(() => {
+    if (mounted) dialog.current?.showModal();
+  }, [mounted]);
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 1024px)");
     const closeAtDesktop = () => {
       if (media.matches) {
-        setProgramsOpen(false);
-        setOpen(false);
+        dialog.current?.close();
       }
     };
 
@@ -154,39 +110,42 @@ function MobileNavigation({ pathname }: { pathname: string }) {
     return () => media.removeEventListener("change", closeAtDesktop);
   }, []);
 
-  const handleOpenChange = (nextOpen: boolean) => {
-    setOpen(nextOpen);
-    if (!nextOpen) {
-      setProgramsOpen(false);
-    }
-  };
-
+  const close = () => dialog.current?.close();
   return (
-    <Dialog.Root open={open} onOpenChange={handleOpenChange}>
-      <Dialog.Trigger
+    <>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="mobile-navigation"
+        onClick={() => mounted ? dialog.current?.showModal() : setMounted(true)}
         aria-label="Open navigation menu"
         className="inline-flex size-11 items-center justify-center rounded-full bg-ice text-ocean transition-colors duration-base hover:border-royal min-[1024px]:hidden"
       >
         <MenuIcon aria-hidden="true" className="size-5" />
-      </Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-ocean/80 transition-opacity duration-base data-starting-style:opacity-0 data-ending-style:opacity-0" />
-        <Dialog.Viewport className="fixed inset-0 z-[60] flex justify-end">
-          <Dialog.Popup className="mobile-sheet h-dvh w-[min(94vw,26rem)] rounded-l-3xl overflow-y-auto bg-cloud text-ocean shadow-overlay transition-[transform,opacity] duration-base ease-emphasized data-starting-style:translate-x-full data-ending-style:translate-x-full">
+      </button>
+      <dialog
+        ref={dialog}
+        id="mobile-navigation"
+        aria-label="Navigation"
+        onClose={() => setProgramsOpen(false)}
+        onClick={event => {
+          if (event.target === event.currentTarget && event.clientX < event.currentTarget.getBoundingClientRect().left) close();
+        }}
+        className="mobile-sheet h-dvh w-[min(94vw,26rem)] rounded-l-3xl overflow-y-auto bg-cloud text-ocean shadow-overlay"
+      >
+        {mounted && (
+          <>
             <div className="flex min-h-20 items-center justify-between border-b border-border px-6">
-              <Dialog.Title className="sr-only">Navigation</Dialog.Title>
               <Wordmark />
-              <Dialog.Close
+              <button
+                type="button"
+                onClick={close}
                 aria-label="Close navigation menu"
                 className="inline-flex size-11 items-center justify-center rounded-full bg-ice transition-colors duration-base hover:border-royal"
               >
                 <X aria-hidden="true" className="size-5" />
-              </Dialog.Close>
+              </button>
             </div>
-            <Dialog.Description className="sr-only">
-              Navigate to Intellion Tech pages and learning programs.
-            </Dialog.Description>
-
             <nav aria-label="Mobile navigation" className="px-6 py-6">
               <ul>
                 {navigationItems.map((item) => (
@@ -196,14 +155,14 @@ function MobileNavigation({ pathname }: { pathname: string }) {
                     pathname={pathname}
                     programsOpen={programsOpen}
                     onTogglePrograms={() => setProgramsOpen((current) => !current)}
-                    onNavigate={() => handleOpenChange(false)}
+                    onNavigate={close}
                   />
                 ))}
               </ul>
               <Link
                 href={partnerLink.href}
-                onClick={() => handleOpenChange(false)}
-                className={cn(buttonVariants({ variant: "partnership", size: "lg" }), "mt-8 w-full rounded-full")}
+                onClick={close}
+                className={cx(buttonVariants({ variant: "partnership", size: "lg" }), "mt-8 w-full rounded-full")}
               >
                 {partnerLink.label} <ArrowUpRight aria-hidden="true" />
               </Link>
@@ -211,10 +170,10 @@ function MobileNavigation({ pathname }: { pathname: string }) {
                 Practical AI and robotics training for educational institutions.
               </p>
             </nav>
-          </Dialog.Popup>
-        </Dialog.Viewport>
-      </Dialog.Portal>
-    </Dialog.Root>
+          </>
+        )}
+      </dialog>
+    </>
   );
 }
 
@@ -231,8 +190,8 @@ function MobileNavigationItem({
   onTogglePrograms: () => void;
   onNavigate: () => void;
 }) {
-  const active = isCurrentPath(pathname, item.href) || (pathname === "/for-schools" && item.href === "/for-institutions");
-  const linkClass = cn(
+  const active = isCurrentPath(pathname, item.href);
+  const linkClass = cx(
     "flex min-h-14 items-center justify-between border-b border-slate-200 py-3 font-heading text-xl font-medium tracking-tight transition-colors hover:text-royal",
     active && "text-royal",
   );
@@ -261,12 +220,12 @@ function MobileNavigationItem({
         aria-expanded={programsOpen}
         aria-controls="mobile-programs-menu"
         onClick={onTogglePrograms}
-        className={cn(linkClass, "w-full text-left")}
+        className={cx(linkClass, "w-full text-left")}
       >
         {item.label}
         <ChevronDown
           aria-hidden="true"
-          className={cn(
+          className={cx(
             "size-4 transition-transform duration-base",
             programsOpen && "rotate-180",
           )}
@@ -316,7 +275,7 @@ function MobileSubmenuLink({
       href={href}
       aria-current={active ? "page" : undefined}
       onClick={onNavigate}
-      className={cn(
+      className={cx(
         "flex min-h-12 items-center py-2 text-base transition-colors hover:text-royal",
         active && "text-royal font-semibold",
       )}

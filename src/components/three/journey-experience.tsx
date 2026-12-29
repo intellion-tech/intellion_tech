@@ -11,7 +11,7 @@ export type JourneyState = { active: number; explored: number | null };
 
 export function JourneyExperience({ active, explored }: JourneyState) {
   const { frame, enabled, ready, lifecycle, failed } = useWebGLScene({
-    staticWhenReduced: true, margin: 400,
+    staticWhenReduced: true,
   });
 
   return (

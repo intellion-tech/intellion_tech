@@ -3,9 +3,7 @@
 import { ArrowLeft, ArrowRight, Bot, BrainCircuit, CodeXml, Cpu } from "lucide-react";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { ProgramExperience } from "@/components/three/program-experience";
-import { TextLink } from "@/components/ui/text-link";
-import { trainingPrograms } from "@/data/programs";
-import type { ProgramId } from "@/types/programs";
+import type { ProgramId, ProgramPreview } from "@/types/programs";
 
 const icons = { ai: BrainCircuit, robotics: Bot, programming: CodeXml, electronics: Cpu };
 
@@ -16,12 +14,12 @@ const introductions = {
   electronics: "Wire a sensor to a microcontroller and use its readings to switch on a light.",
 };
 
-export function ProgramExplorer({ compact = false }: { compact?: boolean }) {
+export function ProgramExplorer({ programs: trainingPrograms }: { programs: ProgramPreview[] }) {
   const [activeId, setActiveId] = useState<ProgramId>("ai");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const activeIndex = trainingPrograms.findIndex((program) => program.id === activeId);
   const activeProgram = trainingPrograms[activeIndex];
-  const tabPrefix = compact ? "home-program-tab" : "program-tab";
+  const tabPrefix = "home-program-tab";
 
   const selectProgram = (index: number, moveFocus = false) => {
     const normalizedIndex = (index + trainingPrograms.length) % trainingPrograms.length;
@@ -64,63 +62,23 @@ export function ProgramExplorer({ compact = false }: { compact?: boolean }) {
                 role="tab"
                 id={`${tabPrefix}-${program.id}`}
                 aria-selected={activeId === program.id}
-                aria-controls={compact ? "program-preview" : undefined}
+                aria-controls="program-preview"
                 tabIndex={activeId === program.id ? 0 : -1}
                 className="program-tab"
                 onClick={() => selectProgram(index)}
               >
-                {compact ? (
-                  <span className="program-tab__icon"><Icon aria-hidden="true" /></span>
-                ) : (
-                  <span className="program-tab__number">{program.number}</span>
-                )}
+                <span className="program-tab__icon"><Icon aria-hidden="true" /></span>
                 <span className="program-tab__text">
                   <span className="program-tab__title">{program.title}</span>
-                  <span className={compact ? "sr-only" : "program-tab__category"}>{program.category}</span>
+                  <span className="sr-only">{program.category}</span>
                 </span>
                 <ArrowRight className="program-tab__arrow" aria-hidden="true" />
               </button>
             );
           })}
         </div>
-
-        {!compact && (
-          <div
-            key={activeProgram.id}
-            className="program-panel"
-            role="tabpanel"
-            id={`program-panel-${activeProgram.id}`}
-            aria-labelledby={`program-tab-${activeProgram.id}`}
-            data-program-panel={activeProgram.id}
-          >
-            <div className="program-panel__inner">
-              <p className="program-panel__eyebrow">{activeProgram.number} / {activeProgram.category}</p>
-              <h3>{activeProgram.title}</h3>
-              <p className="program-panel__description">{activeProgram.description}</p>
-              <div className="program-panel__learning">
-                <h4>Learning areas</h4>
-                <ul role="list">
-                  {activeProgram.learningAreas.map((area, index) => (
-                    <li key={area}>
-                      <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                      {area}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="program-example">
-                <h4>Curriculum example</h4>
-                <p>{activeProgram.activity}</p>
-                <span>Illustrative activity; final curriculum details are subject to company confirmation.</span>
-              </div>
-              <TextLink href={activeProgram.href} className="program-panel__link">
-                {activeProgram.linkLabel}
-              </TextLink>
-            </div>
-          </div>
-        )}
       </div>
-      <ProgramExperience program={activeProgram} preview={compact && (
+      <ProgramExperience program={activeProgram} total={trainingPrograms.length} preview={(
         <>
           <div id="program-preview" role="tabpanel" aria-labelledby={`${tabPrefix}-${activeId}`}
             aria-live="polite" aria-atomic="true">

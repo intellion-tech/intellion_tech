@@ -1,11 +1,13 @@
 "use client";
 
 import { useLayoutEffect, useRef, ViewTransition, type ReactNode } from "react";
-import { gsap } from "@/lib/gsap";
+import { useDesktopGsap } from "@/lib/use-desktop-gsap";
 
 export function EditorialMotion({ children, className }: { children: ReactNode; className?: string }) {
   const main = useRef<HTMLElement>(null);
+  const gsap = useDesktopGsap();
   useLayoutEffect(() => {
+    if (!gsap) return;
     const scope = main.current!;
     const media = gsap.matchMedia();
     media.add({
@@ -15,15 +17,6 @@ export function EditorialMotion({ children, className }: { children: ReactNode; 
       if (!conditions?.motion) return;
       const desktop = conditions.desktop;
       const select = gsap.utils.selector(scope);
-      const lines = select("[data-line]");
-      if (lines.length && !location.hash && window.scrollY < 2) {
-        const intro = gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" } });
-        const stamp = select("[data-stamp]");
-        if (stamp.length) intro.from(stamp, { rotation: -11, x: -12, opacity: 0, duration: .55 });
-        intro.from(lines, { yPercent: 60, opacity: 0, duration: .65, stagger: .075 }, .08)
-          .from(select("[data-copy]"), { opacity: 0, y: 14, stagger: .07, duration: .46 }, .35);
-      }
-
       // Keep anchor targets and content restored by browser history visible.
       for (const block of select("[data-rise], [data-sequence]")) {
         if (block.getBoundingClientRect().top < window.innerHeight * .92) continue;
@@ -35,7 +28,7 @@ export function EditorialMotion({ children, className }: { children: ReactNode; 
         });
       }
       if (!desktop) return;
-      for (const image of select("[data-photo] img")) {
+      for (const image of select("[data-photo] > span")) {
         gsap.fromTo(image, { scale: 1.1, yPercent: -3 }, {
           scale: 1.06, yPercent: 2, ease: "none",
           scrollTrigger: { trigger: image.parentElement, start: "top bottom", end: "bottom top", scrub: true },
@@ -53,7 +46,7 @@ export function EditorialMotion({ children, className }: { children: ReactNode; 
       }
     }, scope);
     return () => media.revert();
-  }, []);
+  }, [gsap]);
   return (
     <ViewTransition enter="page-in" exit="page-out" default="none">
       <main ref={main} id="main-content" className={className}>{children}</main>

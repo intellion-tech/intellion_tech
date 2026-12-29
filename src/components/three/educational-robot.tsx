@@ -3,8 +3,8 @@
 import { horizon } from "@/config/horizon";
 import { RoundedBox } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-import { createContext, useContext, useRef, type ReactNode, type RefObject } from "react";
-import { Color, MathUtils, type Group, type MeshStandardMaterial } from "three";
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode, type RefObject } from "react";
+import { Color, MathUtils, type Group, MeshStandardMaterial, Object3D, type InstancedMesh } from "three";
 import type { RobotPose } from "./use-robot-intro";
 
 const PoseContext = createContext<RobotPose | null>(null);
@@ -21,19 +21,23 @@ type AssemblyPartProps = {
   delay?: number;
 };
 
+// The entrance changes opacity, so share finishes only within one mounted robot.
+function makeFinishes() {
+  return {
+    silver: new MeshStandardMaterial({ color: "#B8C3D1", metalness: .8, roughness: .22, envMapIntensity: 1.15 }),
+    white: new MeshStandardMaterial({ color: horizon.cloud, metalness: .09, roughness: .34, envMapIntensity: .85 }),
+    dark: new MeshStandardMaterial({ color: "#20364B", metalness: .64, roughness: .32 }),
+  };
+}
+const Finishes = createContext<ReturnType<typeof makeFinishes> | null>(null);
+
 function Ceramic({ metal = false }: { metal?: boolean }) {
-  return (
-    <meshStandardMaterial
-      color={metal ? "#B8C3D1" : horizon.cloud}
-      metalness={metal ? 0.8 : 0.09}
-      roughness={metal ? 0.22 : 0.34}
-      envMapIntensity={metal ? 1.15 : 0.85}
-    />
-  );
+  const finishes = useContext(Finishes)!;
+  return <primitive object={metal ? finishes.silver : finishes.white} attach="material" />;
 }
 
 function DarkMetal() {
-  return <meshStandardMaterial color="#20364B" metalness={0.64} roughness={0.32} />;
+  return <primitive object={useContext(Finishes)!.dark} attach="material" />;
 }
 
 function PoweredMaterial({
@@ -104,12 +108,30 @@ function AssemblyPart({
   );
 }
 
-function Bolt({ position }: { position: Position }) {
+const headBolts: Position[] = [-1, 1].map(side => [side * .494, -.344, .43]);
+const bodyBolts: Position[] = [-1, 1].flatMap(side =>
+  [.63, -.57].map((y): Position => [side * .62, y, .4]));
+const vents: Position[] = [-1, 1].flatMap(side =>
+  [0, 1, 2].map((line): Position => [side * .41, -.18 - line * .095, .562]));
+
+function Hardware({ positions, vent = false }: { positions: Position[]; vent?: boolean }) {
+  const mesh = useRef<InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const part = new Object3D();
+    if (!vent) part.rotation.x = Math.PI / 2;
+    positions.forEach((position, index) => {
+      part.position.set(...position);
+      part.updateMatrix();
+      mesh.current!.setMatrixAt(index, part.matrix);
+    });
+    mesh.current!.instanceMatrix.needsUpdate = true;
+  }, [positions, vent]);
+
   return (
-    <mesh position={position} rotation={[Math.PI / 2, 0, 0]} castShadow>
-      <cylinderGeometry args={[0.042, 0.042, 0.028, 12]} />
+    <instancedMesh ref={mesh} args={[undefined, undefined, positions.length]} castShadow={!vent}>
+      {vent ? <boxGeometry args={[.2, .025, .025]} /> : <cylinderGeometry args={[.042, .042, .028, 12]} />}
       <Ceramic metal />
-    </mesh>
+    </instancedMesh>
   );
 }
 
@@ -147,7 +169,7 @@ function Arm({ side, clock }: { side: -1 | 1; clock: RefObject<number> }) {
         <RoundedBox
           args={[0.43, 0.86, 0.48]}
           radius={0.13}
-          smoothness={4}
+          smoothness={3}
           position={[side * 0.12, -0.56, 0]}
           castShadow
         >
@@ -172,7 +194,7 @@ function Arm({ side, clock }: { side: -1 | 1; clock: RefObject<number> }) {
           <RoundedBox
             args={[0.46, 0.78, 0.5]}
             radius={0.12}
-            smoothness={4}
+            smoothness={3}
             position={[side * 0.05, -0.44, 0.03]}
             castShadow
           >
@@ -192,7 +214,7 @@ function Arm({ side, clock }: { side: -1 | 1; clock: RefObject<number> }) {
               key={finger}
               args={[0.085, 0.3, 0.12]}
               radius={0.035}
-              smoothness={3}
+              smoothness={2}
               position={[side * 0.07 + finger, -1.18, 0.09]}
               rotation={[0.15, 0, finger * 1.45]}
               castShadow
@@ -216,7 +238,7 @@ function Leg({ side }: { side: -1 | 1 }) {
       <RoundedBox
         args={[0.55, 0.82, 0.62]}
         radius={0.14}
-        smoothness={4}
+        smoothness={3}
         position={[0, -0.36, 0]}
         castShadow
       >
@@ -233,7 +255,7 @@ function Leg({ side }: { side: -1 | 1 }) {
       <RoundedBox
         args={[0.5, 0.78, 0.54]}
         radius={0.12}
-        smoothness={4}
+        smoothness={3}
         position={[0, -1.3, 0.01]}
         castShadow
       >
@@ -250,7 +272,7 @@ function Leg({ side }: { side: -1 | 1 }) {
       <RoundedBox
         args={[0.66, 0.32, 0.98]}
         radius={0.12}
-        smoothness={4}
+        smoothness={3}
         position={[0, -1.84, 0.18]}
         castShadow
       >
@@ -265,9 +287,15 @@ function Leg({ side }: { side: -1 | 1 }) {
 }
 
 export function EducationalRobot({ pose }: { pose: RobotPose }) {
+  const finishes = useMemo(() => makeFinishes(), []);
+  useEffect(() => () => {
+    for (const material of Object.values(finishes)) material.dispose();
+  }, [finishes]);
   return (
     <PoseContext.Provider value={pose}>
-      <RobotBody pose={pose} />
+      <Finishes.Provider value={finishes}>
+        <RobotBody pose={pose} />
+      </Finishes.Provider>
     </PoseContext.Provider>
   );
 }
@@ -405,6 +433,7 @@ function RobotBody({ pose }: { pose: RobotPose }) {
             >
               <meshStandardMaterial color="#081E38" metalness={0.24} roughness={0.22} />
             </RoundedBox>
+            <Hardware positions={headBolts} />
             <Expression clock={clock} pose={pose} />
             {([-1, 1] as const).map((side) => (
               <group key={side}>
@@ -420,7 +449,6 @@ function RobotBody({ pose }: { pose: RobotPose }) {
                   <torusGeometry args={[0.15, 0.028, 10, 28]} />
                   <BlueLight intensity={1.8} />
                 </mesh>
-                <Bolt position={[side * 0.494, -0.344, 0.43]} />
               </group>
             ))}
             <mesh position={[0, 0.56, 0]} castShadow>
@@ -485,16 +513,10 @@ function RobotBody({ pose }: { pose: RobotPose }) {
               <BlueLight intensity={2.2} />
             </mesh>
           </group>
+          <Hardware positions={bodyBolts} />
+          <Hardware positions={vents} vent />
           {([-1, 1] as const).map((side) => (
             <group key={side}>
-              {[0, 1, 2].map((line) => (
-                <mesh key={line} position={[side * 0.41, -0.18 - line * 0.095, 0.562]}>
-                  <boxGeometry args={[0.2, 0.025, 0.025]} />
-                  <Ceramic metal />
-                </mesh>
-              ))}
-              <Bolt position={[side * 0.62, 0.63, 0.4]} />
-              <Bolt position={[side * 0.62, -0.57, 0.4]} />
               <mesh position={[side * 0.47, -0.61, 0.46]}>
                 <boxGeometry args={[0.16, 0.035, 0.035]} />
                 <PoweredMaterial color={orange} intensity={0} metalness={0} roughness={1} />

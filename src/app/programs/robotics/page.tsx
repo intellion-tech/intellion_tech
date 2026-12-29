@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
-import { curriculum } from "@/data/curriculum";
+import { pageMetadata } from "@/lib/seo";
+import { SearchStructuredData } from "@/components/layout/search-structured-data";
 import { SubjectPage } from "../subject";
 
-export const metadata: Metadata = {
-  title: curriculum.robotics.title + " | Intellion Tech",
-  description: curriculum.robotics.intro,
-};
+export const metadata = pageMetadata("/programs/robotics");
 
 export default function Page() {
-  return <SubjectPage subject="robotics" />;
+  return (
+    <>
+      <SearchStructuredData path="/programs/robotics" />
+      <SubjectPage subject="robotics" />
+    </>
+  );
 }

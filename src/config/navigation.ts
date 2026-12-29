@@ -23,6 +23,7 @@ export const navigationItems = [
   { label: "About Us", href: "/about" },
   { label: "Programs", href: "/programs", children: programLinks },
   { label: "For Institutions", href: "/for-institutions" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Innovation", href: "/innovation" },
   { label: "Contact", href: "/contact" },
 ] as const satisfies readonly NavigationItem[];

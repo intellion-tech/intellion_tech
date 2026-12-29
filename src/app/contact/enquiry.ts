@@ -24,7 +24,14 @@ export function validateEnquiry(form: FormData) {
       errors[key] = "Enter one value for this field.";
       return "";
     }
-    return String(entries[0] ?? "").trim().normalize("NFC");
+    const raw = String(entries[0] ?? "");
+    // Reject control characters before JSONB storage. Textareas can contain newlines.
+    const plain = key === "message" ? raw.replace(/[\t\r\n]/g, "") : raw;
+    if (/\p{Cc}/u.test(plain)) {
+      errors[key] = "Remove unsupported control characters.";
+      return "";
+    }
+    return raw.trim().normalize("NFC");
   };
   function text(key: Field, label: string) {
     const value = read(key).replace(/\s+/g, " ");
@@ -49,7 +56,8 @@ export function validateEnquiry(form: FormData) {
     errors.email = "Enter a valid official email address.";
   const rawPhone = read("phone");
   const phone = rawPhone.replace(/[ ()-]/g, "");
-  if (!/^\+?\d{7,15}$/.test(phone) || rawPhone.length > 32)
+  if (!/^\+?\d{7,15}$/.test(phone) || rawPhone.length > 32 ||
+    /^\+0|^\+?0+$/.test(phone) || /[()]/.test(rawPhone.replace(/\(\d+\)/g, "")))
     errors.phone = "Enter 7 to 15 digits, with an optional country code.";
   const program = read("program");
   if (!programs.some(p => p === program)) errors.program = "Select a program or general consultation.";

@@ -113,7 +113,7 @@ export function Viewer({ project }: { project: typeof exhibits[number] }) {
             drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
           }}
           onPointerMove={move} onLostPointerCapture={() => { drag.current = null; }}>
-          {!live && <Image unoptimized fill src={"/images/exhibition/" + id + (spread ? "-open" : "") + ".webp"} alt={title} />}
+          {!live && <Image sizes="(max-width: 768px) 89vw, 720px" quality={65} fill src={"/images/exhibition/" + id + (spread ? "-open" : "") + ".webp"} alt={title} />}
           {enabled && (
             <SceneBoundary onFailure={failed}>
               <Suspense fallback={null}>

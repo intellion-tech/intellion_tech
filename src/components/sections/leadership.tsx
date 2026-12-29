@@ -38,6 +38,7 @@ export function Leadership() {
           <p className="chapter">05 / Our team</p>
           <h2 id="leadership-title">Leadership<span>.</span></h2>
         </div>
+        <h3>Founders</h3>
         <div className={styles.founderCards} data-sequence>
           {founders.map(({ name, role, image }) => (
             <article key={name}>

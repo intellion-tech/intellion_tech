@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { SearchStructuredData } from "@/components/layout/search-structured-data";
 import Link from "@/components/ui/site-link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { HomeFooter } from "@/components/sections/home-story";
@@ -9,14 +10,12 @@ import { EditorialMotion } from "@/components/layout/editorial-motion";
 import { Philosophy, Principles, Values } from "./learning";
 import styles from "./about.module.css";
 
-export const metadata: Metadata = {
-  title: "About Us | Intellion Tech",
-  description: "Meet the people behind Intellion Tech and explore how our trainers help students build, test and improve AI and robotics projects at their institutions.",
-};
+export const metadata = pageMetadata("/about");
 
 export default function AboutPage() {
   return (
     <>
+      <SearchStructuredData path="/about" />
       <EditorialMotion>
         <section className={styles.hero} aria-labelledby="about-title">
           <div className="horizon-width">
@@ -27,7 +26,7 @@ export default function AboutPage() {
                 <span><span data-line>Tomorrow’s</span></span>{" "}
                 <span><span data-line>Innovators<b>.</b></span></span>
               </h1>
-              <p data-copy>Intellion Tech is an educational technology company that partners with schools to bring artificial intelligence and robotics education directly into students’ everyday learning environments.</p>
+              <p data-copy>We partner with schools and other educational institutions in Pakistan. Our trainers help students learn AI and robotics through hands-on projects in their existing classrooms and labs.</p>
               <Link data-copy href="#our-story" className={styles.down}><ArrowDown aria-hidden="true" /> Our story</Link>
             </div>
             <ProcessorIllustration />

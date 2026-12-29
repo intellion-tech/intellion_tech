@@ -50,7 +50,7 @@ function Stage({ pose }: StageProps) {
 // Apply the existing entrance fade only to the robot so the stage can start first.
 function RobotEntrance({ pose }: { pose: RobotPose }) {
   const group = useRef<Group>(null);
-  const materials = useRef<Material[]>([]);
+  const materials = useRef(new Set<Material>());
   const revealed = useRef(false);
 
   useFrame(() => {
@@ -59,11 +59,11 @@ function RobotEntrance({ pose }: { pose: RobotPose }) {
     revealed.current = false;
     group.current.visible = opacity > 0;
     if (!opacity) return;
-    if (opacity < 1 && !materials.current.length) {
+    if (opacity < 1 && !materials.current.size) {
       group.current.traverse((child) => {
         const mesh = child as Mesh;
         if (mesh.isMesh && !Array.isArray(mesh.material) && !mesh.material.transparent) {
-          materials.current.push(mesh.material);
+          materials.current.add(mesh.material);
         }
       });
     }

@@ -5,7 +5,7 @@ import { join } from "node:path";
 import type { Enquiry } from "./enquiry";
 
 export type EnquiryStore = {
-  save(enquiry: Enquiry, receivedAt: string): Promise<"stored" | "duplicate">;
+  save(enquiry: Enquiry, receivedAt: string): Promise<"stored" | "duplicate" | "busy" | "limited">;
 };
 
 // Keep the existing private JSON format. Publish only a fully written record.

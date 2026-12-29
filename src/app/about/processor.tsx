@@ -34,7 +34,7 @@ export function ProcessorIllustration() {
       </svg>
       <div ref={frame} className={styles.canvas} role="img" aria-label={exploded ? "An AI processor separated into its three circuit layers" : "The assembled AI processor"}>
         {!ready && (
-          <Image src={exploded ? "/images/processor-open.webp" : "/images/processor-closed.webp"} alt="" fill unoptimized loading="eager" />
+          <Image src={exploded ? "/images/processor-open.webp" : "/images/processor-closed.webp"} alt="" fill sizes="(max-width: 768px) min(84vw, 36svh), 560px" quality={65} loading="eager" fetchPriority="high" decoding="sync" />
         )}
         {enabled && (
           <SceneBoundary onFailure={failed}>

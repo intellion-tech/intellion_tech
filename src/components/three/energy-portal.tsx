@@ -112,6 +112,7 @@ function Assembly({ layer, pose }: { layer: Layer; pose: RobotPose }) {
     const { chamber: entrance, guide } = pose.current;
     const chamber = floor ? entrance : entrance * (1 - guide);
     const amount = MathUtils.smootherstep(chamber, delay, delay + (floor ? 0.14 : 0.22));
+    if (!floor && !amount && !group.current.visible) return;
     // Keep angular position continuous when the canvas resumes from demand mode.
     elapsed.current += Math.min(delta, 0.1);
     const time = elapsed.current;
@@ -155,6 +156,7 @@ export function EnergyPortal({ pose }: { pose: RobotPose }) {
     const { chamber, interactive, assembly, reveal } = pose.current;
     if (halo.current) {
       const ring = halo.current;
+      ring.visible = chamber > 0 && pose.current.guide < 1;
       // Leave a margin for parallax on tall, narrow canvases.
       const scale = Math.min(1, 1.11 * size.width / size.height);
       ring.scale.setScalar(scale);

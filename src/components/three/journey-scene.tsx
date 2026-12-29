@@ -20,7 +20,7 @@ const half = Math.PI / 2;
 function Ball({ at, r, color, lit = false }: { at: Point; r: number; color: string; lit?: boolean }) {
   return (
     <mesh position={at}>
-      <sphereGeometry args={[r, 32, 20]} />
+      <sphereGeometry args={[r, 24, 16]} />
       <meshStandardMaterial color={color} roughness={.2} metalness={.3} emissive={color} emissiveIntensity={lit ? .7 : .035} />
     </mesh>
   );
@@ -29,7 +29,7 @@ function Ball({ at, r, color, lit = false }: { at: Point; r: number; color: stri
 function Disc({ at, r, depth, color }: { at: Point; r: number; depth: number; color: string }) {
   return (
     <mesh position={at} rotation={[half, 0, 0]}>
-      <cylinderGeometry args={[r, r, depth, 40]} />
+      <cylinderGeometry args={[r, r, depth, 32]} />
       <meshStandardMaterial color={color} metalness={.35} roughness={.32} />
     </mesh>
   );

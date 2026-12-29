@@ -91,6 +91,7 @@ function Project({ project, frame, yaw, pitch, zoom, spread, running, visible, r
       point.setFromMatrixPosition(anchor.matrixWorld).project(camera);
       const x = (50 + 50 * point.x).toFixed(2) + "%";
       const y = (50 - 50 * point.y).toFixed(2) + "%";
+      if (line.getAttribute("x2") === x && line.getAttribute("y2") === y) continue;
       line.setAttribute("x2", x);
       line.setAttribute("y2", y);
       dot.setAttribute("cx", x);

@@ -19,7 +19,7 @@ function ProjectGallery({ projects, inspect }: { projects: readonly VerifiedProj
         <div className={styles.shelf} data-sequence>
           {exhibits.map(({ id, title }, index) => (
             <button type="button" key={id} onClick={() => inspect(index)}>
-              <Image src={"/images/exhibition/" + id + "-open.webp"} width={800} height={660} unoptimized alt="" />
+              <Image src={"/images/exhibition/" + id + "-open.webp"} width={800} height={660} sizes="(max-width: 640px) 30vw, (max-width: 1100px) 26vw, 400px" alt="" />
               <span>{title}<ArrowUpRight aria-hidden="true" /></span>
             </button>
           ))}

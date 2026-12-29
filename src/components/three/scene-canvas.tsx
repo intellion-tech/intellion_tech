@@ -28,7 +28,7 @@ export function SceneCanvas({
   lifecycle, frameloop = "demand", children, ...props
 }: CanvasProps & { lifecycle: SceneLifecycle }) {
   return (
-    <Canvas gl={rendererOptions} dpr={[1, 1.5]} {...props} frameloop={lifecycle.visible ? frameloop : "never"}>
+    <Canvas gl={rendererOptions} dpr={[1, 1.25]} {...props} frameloop={lifecycle.visible ? frameloop : "never"}>
       {/* Release old GPU handles before Three reinitializes the context. */}
       {!lifecycle.lost && (
         <Fragment key={lifecycle.revision}>

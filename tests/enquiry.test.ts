@@ -3,6 +3,7 @@ import { mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promise
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { neonConfig } from "@neondatabase/serverless";
 import { submitEnquiry } from "../src/app/contact/actions";
 import { programs, validateEnquiry } from "../src/app/contact/enquiry";
 
@@ -51,6 +52,19 @@ test("invalid configuration and storage failure never acknowledge success", asyn
   assert.match((await submitEnquiry(form({ phone: "2025550143", email: "failure@example.test" }))).error ?? "", /save/);
 });
 
+test("malformed contact details, control characters and missing spam checks fail closed", async () => {
+  for (const phone of ["+0123456789", "(12345678", "0000000", "1234abc5678"]) {
+    assert.ok((await submitEnquiry(form({ phone }))).errors?.phone);
+  }
+  for (const email of ["a..b@example.test", "bad@domain", "a\u0000b@example.test"]) {
+    assert.ok((await submitEnquiry(form({ email }))).errors?.email);
+  }
+  assert.ok((await submitEnquiry(form({ message: "test\u0000data" }))).errors?.message);
+  const missing = form();
+  missing.delete("website");
+  assert.match((await submitEnquiry(missing)).error ?? "", /validate/);
+});
+
 test("local mode saves a private file with consent and ignores unsolicited fields", async () => {
   delete process.env.INTELLION_ENQUIRY_MODE;
   const result = await submitEnquiry(form({ phone: "2025550144", email: "local@example.test", other: "ignore" }));
@@ -80,19 +94,73 @@ test("synthetic storage isolates records, handles concurrent retries and throttl
   assert.match((await submitEnquiry(form({ email: "second@example.test" }))).error ?? "", /15 minutes/);
 });
 
+test("production requires explicit storage and a serverless host cannot use the private file inbox", async () => {
+  process.env = { ...process.env, NODE_ENV: "production" };
+  delete process.env.INTELLION_ENQUIRY_MODE;
+  assert.match((await submitEnquiry(form())).error ?? "", /configured/);
+  process.env.INTELLION_ENQUIRY_MODE = "neon";
+  assert.match((await submitEnquiry(form())).error ?? "", /configured/);
+  process.env.VERCEL = "1";
+  process.env.INTELLION_ENQUIRY_MODE = "local";
+  assert.match((await submitEnquiry(form())).error ?? "", /configured/);
+  assert.deepEqual(await readdir("."), []);
+});
+
+test("Neon binds both parameters, requires confirmation and sanitizes errors", async () => {
+  process.env.INTELLION_ENQUIRY_MODE = "neon";
+  process.env.DATABASE_URL = "postgresql://example:synthetic@ep-local.example.test/postgres";
+  const previous = neonConfig.fetchFunction;
+  const submit = () => submitEnquiry(form({ email: "transport@example.test", phone: "2025550191" }));
+  // Stub only the driver's transport. This test never opens a database connection.
+  const replies = [
+    { command: "INSERT", rowCount: 1 },
+    { command: "INSERT", rowCount: 0 },
+    { command: "INSERT", rowCount: 2 },
+    { code: "P1802", message: "private diagnostic" },
+    { code: "P1801", message: "private diagnostic" },
+  ];
+  try {
+    neonConfig.fetchFunction = async (_url: string, init: RequestInit) => {
+      const { query, params } = JSON.parse(String(init.body));
+      assert.ok(init.signal && init.cache === "no-store");
+      assert.match(query, /\$1, \$2::jsonb/);
+      assert.doesNotMatch(query, /@example|RETURNING/i);
+      assert.match(params[0], /^[a-f0-9]{64}$/);
+      assert.equal(JSON.parse(params[1]).email, "transport@example.test");
+      const reply = replies.shift()!;
+      return reply.code ? Response.json(reply, { status: 400 }) :
+        Response.json({ ...reply, fields: [], rows: [], rowAsArray: true });
+    };
+    assert.deepEqual(await submit(), { stored: true, synthetic: false });
+    assert.match((await submit()).error ?? "", /already/);
+    assert.match((await submit()).error ?? "", /confirm the save/);
+    assert.match((await submit()).error ?? "", /15 minutes/);
+    assert.match((await submit()).error ?? "", /busy/);
+    assert.equal(replies.length, 0);
+    neonConfig.fetchFunction = async () => { throw new Error("private diagnostic"); };
+    const failure = await submitEnquiry(form({ email: "offline@example.test", phone: "2025550192" }));
+    assert.match(failure.error ?? "", /confirm the save/);
+    assert.doesNotMatch(JSON.stringify(failure), /private|offline|postgres/);
+    assert.equal(failure.stored, undefined);
+  } finally {
+    neonConfig.fetchFunction = previous;
+  }
+});
+
 // Each action test runs in its own temporary directory, never in the project's inbox.
 const root = process.cwd();
-const originalMode = process.env.INTELLION_ENQUIRY_MODE;
+const originalEnvironment = process.env;
 let testDirectory: string | undefined;
 test.beforeEach(async () => {
   testDirectory = await mkdtemp(join(tmpdir(), "intellion-test-"));
   process.chdir(testDirectory);
-  process.env.INTELLION_ENQUIRY_MODE = "synthetic";
+  process.env = { ...originalEnvironment, NODE_ENV: "test", INTELLION_ENQUIRY_MODE: "synthetic" };
+  delete process.env.DATABASE_URL;
+  delete process.env.VERCEL;
 });
 test.afterEach(async () => {
   process.chdir(root);
-  if (originalMode === undefined) delete process.env.INTELLION_ENQUIRY_MODE;
-  else process.env.INTELLION_ENQUIRY_MODE = originalMode;
+  process.env = originalEnvironment;
   if (testDirectory) await rm(testDirectory, { recursive: true, force: true });
   testDirectory = undefined;
 });

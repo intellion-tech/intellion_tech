@@ -78,6 +78,11 @@
   .assembly figcaption { animation: rise .5s 2s both }
   .notes, .note > div { animation: rise .42s var(--ease-emphasized) }
 }
+@media (width < 768px) and (prefers-reduced-motion: no-preference) {
+  .assembly img { animation: settle .8s var(--ease-emphasized) }
+  .assembly figcaption { animation-delay: .65s }
+}
+@keyframes settle { from { translate: 0 -5%; rotate: -3deg } }
 @keyframes orbit { from { opacity: 0; transform: rotate(-20deg) scale(.83) } }
 @keyframes rise { from { opacity: 0; transform: translateY(10px) } }
 

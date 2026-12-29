@@ -12,3 +12,5 @@ export type TrainingProgram = {
   linkLabel: string;
   visualDescription: string;
 };
+
+export type ProgramPreview = Pick<TrainingProgram, "id" | "title" | "category" | "number" | "visualDescription">;

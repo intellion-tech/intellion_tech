@@ -25,7 +25,7 @@ export function Greeting() {
       </svg>
       <button type="button" aria-label="Wave to the robot" onClick={greet}
         onPointerEnter={event => { if (event.pointerType === "mouse") greet(); }}>
-        <Image alt="" fill unoptimized className="object-contain"
+        <Image alt="" fill unoptimized={greeting === "wave"} sizes="(max-width: 740px) 24vw, 300px" className="object-contain"
           src={greeting === "wave" ? "/images/intellion-greeting.webp" : "/images/intellion-robot.webp"} />
         {greeting && <span aria-hidden="true">Hi!</span>}
       </button>

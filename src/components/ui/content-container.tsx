@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import { cx } from "class-variance-authority";
 
 type ContentContainerProps = HTMLAttributes<HTMLDivElement> & {
   width?: "site" | "wide" | "narrow";
@@ -18,7 +18,7 @@ export function ContentContainer({
 }: ContentContainerProps) {
   return (
     <div
-      className={cn("mx-auto w-full px-gutter", widths[width], className)}
+      className={cx("mx-auto w-full px-gutter", widths[width], className)}
       {...props}
     />
   );

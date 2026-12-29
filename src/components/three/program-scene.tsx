@@ -1,7 +1,7 @@
 "use client";
 
 import { horizon } from "@/config/horizon";
-import { ContactShadows, Environment, Lightformer, RoundedBox } from "@react-three/drei";
+import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
 import { SceneCanvas } from "@/components/three/scene-canvas";
 import type { SceneLifecycle } from "@/components/three/use-webgl-scene";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -104,6 +104,7 @@ export function NeuralNetwork({ preview }: { preview: boolean }) {
   const nodes = useMemo(() => networkLayers.flatMap((layer) => [...layer]), []);
   const meshRef = useRef<InstancedMesh>(null);
   const geometry = useMemo(() => {
+    if (preview) return undefined;
     const positions: number[] = [];
     networkLayers.slice(0, -1).forEach((layer, layerIndex) => {
       layer.forEach((start) => {
@@ -111,7 +112,7 @@ export function NeuralNetwork({ preview }: { preview: boolean }) {
       });
     });
     return new BufferGeometry().setAttribute("position", new Float32BufferAttribute(positions, 3));
-  }, []);
+  }, [preview]);
 
   useLayoutEffect(() => {
     const mesh = meshRef.current;
@@ -128,7 +129,7 @@ export function NeuralNetwork({ preview }: { preview: boolean }) {
     mesh.instanceMatrix.needsUpdate = true;
   }, [nodes, preview]);
 
-  useEffect(() => () => geometry.dispose(), [geometry]);
+  useEffect(() => () => geometry?.dispose(), [geometry]);
 
   return (
     <group rotation={preview ? [0.19, -0.08, 0.09] : [0.08, -0.18, -0.08]}>
@@ -136,7 +137,7 @@ export function NeuralNetwork({ preview }: { preview: boolean }) {
         <lineBasicMaterial color={horizon.sky} transparent opacity={0.75} />
       </lineSegments>}
       <instancedMesh ref={meshRef} args={[undefined, undefined, nodes.length]}>
-        <icosahedronGeometry args={[1, preview ? 5 : 2]} />
+        <icosahedronGeometry args={[1, preview ? 4 : 2]} />
         <meshStandardMaterial metalness={preview ? .45 : .28} roughness={preview ? .16 : .22} />
       </instancedMesh>
       {!preview && nodes.slice(7).map((position) => (
@@ -314,14 +315,22 @@ function ProgramWorld({ program, preview }: ModelProps) {
       <hemisphereLight args={[horizon.cloud, "#172337", 1.5]} />
       <directionalLight position={[4, 7, 6]} intensity={2.5} color={horizon.cloud} />
       <directionalLight position={[-5, 2, -3]} intensity={1.4} color={horizon.sky} />
-      <Environment resolution={128}>
+      <Environment resolution={64}>
         <Lightformer intensity={2} color={horizon.cloud} scale={[5, 3, 1]} position={[0, 3, 4]} />
         <Lightformer intensity={1.3} color={horizon.ice} scale={[2, 5, 1]} position={[-4, 2, 1]} rotation={[0, Math.PI / 2, 0]} />
       </Environment>
       <group scale={fit}>
         <TransitionObject key={program} program={program} preview={preview} />
       </group>
-      <ContactShadows position={[0, -2.05 * fit, 0]} opacity={0.42} scale={11} blur={2.5} far={5} resolution={128} frames={1} color={horizon.ocean} />
+      {/* A soft footprint without a depth pass or blur render targets. */}
+      <mesh position={[0, -2.05 * fit, 0]} rotation-x={-Math.PI / 2} scale={fit}>
+        <planeGeometry args={[5, 3]} />
+        <shaderMaterial
+          transparent depthWrite={false}
+          vertexShader="varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }"
+          fragmentShader="varying vec2 vUv; void main(){ float a=1.-smoothstep(.0,.5,length(vUv-.5)); gl_FragColor=vec4(.027,.082,.157,.42*a); }"
+        />
+      </mesh>
     </>
   );
 }

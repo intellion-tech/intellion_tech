@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { SearchStructuredData } from "@/components/layout/search-structured-data";
 import { LearningJourney } from "@/components/sections/learning-journey";
 import { TrainingPrograms } from "@/components/sections/training-programs";
 import { EditorialMotion } from "@/components/layout/editorial-motion";
@@ -6,14 +7,12 @@ import { levels } from "@/data/curriculum";
 import { Hero } from "./hero";
 import styles from "./programs.module.css";
 
-export const metadata: Metadata = {
-  title: "Programs | Intellion Tech",
-  description: "Explore practical AI and robotics programs for educational institutions, with supporting activities in programming, electronics and STEM.",
-};
+export const metadata = pageMetadata("/programs");
 
 export default function ProgramsPage() {
   return (
     <EditorialMotion>
+      <SearchStructuredData path="/programs" />
       <Hero />
       <TrainingPrograms />
       <LearningJourney />

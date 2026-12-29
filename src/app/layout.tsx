@@ -1,30 +1,36 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { IBM_Plex_Mono, Inter, Sora } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteHeader } from "@/components/layout/site-header";
 import { siteConfig } from "@/config/site";
+import { siteOrigin } from "@/config/search";
+import { robotsDirective } from "@/lib/seo";
 import { horizonVariables } from "@/config/horizon";
 import "./globals.css";
 import "./horizon.css";
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/inter.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
-const sora = Sora({
+const sora = localFont({
+  src: "./fonts/sora.woff2",
   variable: "--font-sora",
-  subsets: ["latin"],
+  weight: "100 800",
 });
 
-const plexMono = IBM_Plex_Mono({
+const plexMono = localFont({
+  src: "./fonts/ibmplexmono.woff2",
   variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "500",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin),
+  robots: robotsDirective,
   title: siteConfig.name,
   description: siteConfig.description,
 };
@@ -32,7 +38,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
-      lang="en"
+      lang="en-PK"
       data-theme="dark"
       data-scroll-behavior="smooth"
       style={horizonVariables}

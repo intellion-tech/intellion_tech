@@ -1,10 +1,10 @@
 import { horizon } from "@/config/horizon";
-import { cn } from "@/lib/utils";
+import { cx } from "class-variance-authority";
 
 export function RobotIllustration({ className }: { className?: string }) {
   return (
     <svg
-      className={cn("robot-illustration", className)}
+      className={cx("robot-illustration", className)}
       viewBox="0 0 620 700"
       role="img"
       aria-labelledby="robot-illustration-title robot-illustration-description"

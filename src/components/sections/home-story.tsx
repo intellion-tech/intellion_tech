@@ -1,8 +1,9 @@
-import Image from "next/image";
+import { ClassroomPhoto } from "@/components/ui/classroom-photo";
 import Link from "@/components/ui/site-link";
 import { ArrowUpRight, ArrowRight, Plus } from "lucide-react";
 import { Wordmark } from "@/components/layout/wordmark";
 import { ProgramExplorer } from "./program-explorer";
+import { trainingPrograms } from "@/data/programs";
 import { navigationItems, programLinks } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { ClosingRobot } from "./closing-robot";
@@ -16,12 +17,11 @@ export function HomeAbout() {
           <h2 id="home-about-title">What If Every Institution Could Teach <em>Tomorrow’s Skills?</em></h2>
           <p className="challenge">Many students learn about technology without getting enough opportunities to build with it.</p>
           <p>{siteConfig.description}</p>
-          <Link href="/about" className="story-link">Our story <ArrowUpRight aria-hidden="true" /></Link>
+          <Link href="/about" className="story-link">About Intellion Tech <ArrowUpRight aria-hidden="true" /></Link>
         </div>
         <div className="guide-dock">
           <figure>
-            <Image src="/images/robotics-classroom-illustration.jpg"
-              alt="Children collaborating on a robotics project" fill sizes="(max-width: 704px) 88vw, 40vw" />
+            <ClassroomPhoto />
             <figcaption>Illustrative classroom · <a href="https://www.pexels.com/photo/children-creating-machines-7869134/">Vanessa Loring / Pexels</a></figcaption>
           </figure>
         </div>
@@ -43,7 +43,8 @@ export function HomePrograms() {
             </svg>
           </span></em>
         </h2>
-        <ProgramExplorer compact />
+        <ProgramExplorer programs={trainingPrograms.map(({ id, title, category, number, visualDescription }) =>
+          ({ id, title, category, number, visualDescription }))} />
         <Link href="/programs" className="horizon-button">Explore All Programs <ArrowUpRight /></Link>
       </div>
     </section>
@@ -132,13 +133,11 @@ export function FinalInvitation() {
 }
 
 const columns = [
-  { title: "Explore", links: navigationItems.filter(({ href }) => href !== "/contact") },
+  { title: "Explore", links: navigationItems },
   { title: "Programs", links: programLinks },
   { title: "Partnerships", links: [
     { href: "/for-institutions", label: "For Institutions" },
-    { href: "/for-schools", label: "For Schools" },
     { href: "/for-institutions#questions", label: "Partnership FAQs" },
-    { href: "/contact", label: "Contact" },
   ] },
 ];
 

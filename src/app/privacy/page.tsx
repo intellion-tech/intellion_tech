@@ -1,14 +1,12 @@
 import { EditorialMotion } from "@/components/layout/editorial-motion";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { SearchStructuredData } from "@/components/layout/search-structured-data";
 import { ArrowUpRight } from "lucide-react";
 import Link from "@/components/ui/site-link";
 import { HomeFooter } from "@/components/sections/home-story";
 import styles from "./privacy.module.css";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Intellion Tech",
-  description: "How Intellion Tech records school and institutional enquiries, uses contact details and handles browser session data.",
-};
+export const metadata = pageMetadata("/privacy");
 
 const topics = [
   {
@@ -35,7 +33,7 @@ const topics = [
   {
     title: "Repeat requests and browser storage",
     copy: [
-      "The server checks for automated submissions and limits requests using short-lived counters for email addresses and phone numbers. It uses a fingerprint of the submitted details to prevent identical entries on the same UTC calendar day.",
+      "The server checks for automated submissions and temporarily counts requests using a hash of your email address and phone number. The database also checks recent enquiries for the same contact details. A fingerprint of the submitted details prevents identical entries on the same UTC calendar day.",
       "The homepage uses browser session storage to remember whether you have seen the robot introduction. The form does not save your answers in browser storage.",
     ],
   },
@@ -44,6 +42,7 @@ const topics = [
 export default function PrivacyPage() {
   return (
     <>
+      <SearchStructuredData path="/privacy" />
       <EditorialMotion className={styles.privacy}>
         <header>
           <div className="horizon-width">

@@ -19,7 +19,6 @@ export function InstitutionalPartnership() {
       <ContentContainer width="wide">
         <div className="partnership-section__label">
           <span data-stamp>For Institutions</span>
-
         </div>
 
         <div className="partnership-section__intro">
@@ -29,16 +28,19 @@ export function InstitutionalPartnership() {
             <span data-line>Their Future.</span>
           </h1>
           <p data-copy>
-            Our programs are designed for schools, colleges, universities, educational academies and
-            other educational institutions. Your team coordinates participating
-            students and provides the learning space. We manage the training.{" "}
-            <Link href="/for-schools" className="inline-flex items-center gap-2 text-sky underline underline-offset-4">
-              Explore school partnerships <ArrowRight size={17} aria-hidden="true" />
+            We partner with schools, colleges, universities and academies in Pakistan.
+            Your team coordinates students and provides a learning space. We bring trainers,
+            curriculum and equipment, and manage the training.{" "}
+            <Link href="/programs" className="inline-flex items-center gap-2 text-sky underline underline-offset-4">
+              Explore AI and robotics programs <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </p>
         </div>
 
-        <PartnershipDiagram />
+        <div id="partnership-model">
+          <h2 className="sr-only">Partnership responsibilities</h2>
+          <PartnershipDiagram />
+        </div>
 
         <div className="partnership-journey">
           <div data-rise className="partnership-journey__intro">

@@ -1,5 +1,4 @@
-import Image from "next/image";
-import classroomImage from "../../../public/images/robotics-classroom-illustration.jpg";
+import { ClassroomPhoto } from "@/components/ui/classroom-photo";
 import styles from "@/app/about/about.module.css";
 
 export function AboutIntellion() {
@@ -8,8 +7,7 @@ export function AboutIntellion() {
       <div className="horizon-width">
         <figure data-rise>
           <div data-photo className={styles.photo}>
-            <Image src={classroomImage} alt="Three students working together on a robotics project"
-              fill placeholder="blur" sizes="(max-width: 800px) 88vw, 42vw" />
+            <ClassroomPhoto />
           </div>
           <figcaption>
             Illustrative classroom photo by <a href="https://www.pexels.com/photo/children-creating-machines-7869134/">Vanessa Loring / Pexels</a>

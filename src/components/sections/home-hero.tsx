@@ -17,7 +17,19 @@ const prepareIntro = `
   const controller = new AbortController();
   const options = { signal: controller.signal };
   const finish = () => hero.dispatchEvent(new Event("intro:end"));
-  const deadline = setTimeout(finish, 6700);
+  let deadline = setTimeout(finish, 6700);
+  if (!matchMedia("(min-width: 768px)").matches) {
+    hero.addEventListener("load", event => {
+      if (!event.target.closest?.(".robot-experience__fallback")) return;
+      hero.dataset.intro = "mobile";
+      clearTimeout(deadline);
+      deadline = setTimeout(finish, 1350);
+    }, { ...options, capture: true });
+    hero.addEventListener("error", event => {
+      if (event.target.closest?.(".robot-experience__fallback")) finish();
+    }, { ...options, capture: true });
+    window.addEventListener("resize", finish, options);
+  }
   const loading = setTimeout(() => {
     if (hero.dataset.intro === "pending") finish();
   }, 2500);
@@ -72,7 +84,7 @@ export function HomeHero() {
         </div>
         <div className="home-hero__details">
           <p className="home-hero__description">
-            We partner with educational institutions to bring hands-on AI and robotics training directly into their existing learning environments.
+            We bring hands-on AI and robotics training to educational institutions in Pakistan, using their existing learning spaces.
           </p>
           <div className="home-hero__actions">
             <Link href="/contact" className="horizon-button">Partner With Us <ArrowUpRight /></Link>

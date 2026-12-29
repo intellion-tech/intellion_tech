@@ -29,10 +29,11 @@ export type SceneLifecycle = {
   onReady: () => void;
 };
 
-export function useWebGLScene({ minWidth = 0, staticWhenReduced = false, margin = 0 } = {}) {
+export function useWebGLScene({ minWidth = 0, staticWhenReduced = false } = {}) {
   const frame = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>("waiting");
   const [visible, setVisible] = useState(false);
+  const [lowPower, setLowPower] = useState(true);
   const [reduced, setReduced] = useState(true);
   const [revision, setRevision] = useState(0);
   const onReady = useCallback(() => setPhase(p => p === "loading" ? "ready" : p), []);
@@ -42,6 +43,8 @@ export function useWebGLScene({ minWidth = 0, staticWhenReduced = false, margin 
     const host = frame.current!;
     const width = matchMedia(`(min-width: ${minWidth}px)`);
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+    const lightweight = device.connection?.saveData || (device.deviceMemory ?? Infinity) <= 2;
     let near = false;
     let active = true;
 
@@ -50,7 +53,8 @@ export function useWebGLScene({ minWidth = 0, staticWhenReduced = false, margin 
       const show = near && !document.hidden;
       setVisible(show);
       setReduced(motion.matches);
-      if (!width.matches || (staticWhenReduced && motion.matches)) {
+      setLowPower(lightweight);
+      if (lightweight || !width.matches || (staticWhenReduced && motion.matches)) {
         setPhase("static");
       } else if (show) {
         const available = supportsWebGL();
@@ -76,7 +80,7 @@ export function useWebGLScene({ minWidth = 0, staticWhenReduced = false, margin 
     const observer = new IntersectionObserver(entries => {
       near = entries[entries.length - 1].isIntersecting;
       update();
-    }, { rootMargin: margin + "px" });
+    });
     observer.observe(host);
     const controller = new AbortController();
     const options = { signal: controller.signal };
@@ -95,10 +99,10 @@ export function useWebGLScene({ minWidth = 0, staticWhenReduced = false, margin 
       // releases the renderer and GPU resources even on a cached route.
       setPhase("waiting");
     };
-  }, [margin, minWidth, staticWhenReduced]);
+  }, [minWidth, staticWhenReduced]);
 
   return {
-    frame, reduced, failed,
+    frame, reduced, failed, lowPower,
     enabled: phase === "loading" || phase === "ready" || phase === "lost",
     retry: phase === "fallback" ? () => {
       if (!supportsWebGL()) return false;

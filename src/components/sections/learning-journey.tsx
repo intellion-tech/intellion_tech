@@ -2,6 +2,7 @@
 
 import { ArrowLeft, ArrowRight, Box, CircuitBoard, Radar, Waypoints, Wrench } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import Image from "next/image";
 import { ContentContainer } from "@/components/ui/content-container";
 import { JourneyExperience } from "@/components/three/journey-experience";
 import { stages, stops } from "@/data/learning-journey";
@@ -132,8 +133,12 @@ export function LearningJourney() {
                       <h4>{stage.question}</h4>
                       <p>{stage.description}</p>
                     </div>
-                    {!desktop && <div className={styles.poster} role="img" aria-label={stage.visual}
-                      style={{ backgroundImage: `url(/images/journey/${index}${changed ? "-active" : ""}.webp)` }} />}
+                    {!desktop && (
+                      <div className={styles.poster}>
+                        <Image fill unoptimized className="object-contain" alt={stage.visual}
+                          src={`/images/journey/${index}${changed ? "-active" : ""}.webp`} />
+                      </div>
+                    )}
                     {enhanced && (
                       <div className={styles.try}>
                         <button type="button" onClick={() => {

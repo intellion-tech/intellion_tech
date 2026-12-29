@@ -1,14 +1,16 @@
 "use client";
 
-import Image from "next/image";
+import { RobotPoster } from "@/components/three/robot-poster";
 import { Pause, Play, RotateCcw, Square } from "lucide-react";
 import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from "react";
-import { RobotIllustration } from "@/components/three/robot-illustration";
 import { finishIntro, useRobotIntro } from "./use-robot-intro";
 import { useWebGLScene } from "@/components/three/use-webgl-scene";
 import { SceneBoundary } from "./scene-boundary";
 
 const RobotScene = lazy(() => import("@/components/three/robot-scene"));
+const RobotIllustration = lazy(() =>
+  import("./robot-illustration").then(({ RobotIllustration }) => ({ default: RobotIllustration })),
+);
 
 const subscribe = () => () => {};
 
@@ -20,7 +22,7 @@ export function HeroIntroScript({ source }: { source: string }) {
 }
 
 export function RobotExperience() {
-  const { frame: containerRef, enabled, ready, fallback, reduced, lifecycle, failed, retry } = useWebGLScene({
+  const { frame: containerRef, enabled, ready, fallback, reduced, lowPower, lifecycle, failed, retry } = useWebGLScene({
     minWidth: 768, staticWhenReduced: true,
   });
   const [paused, setPaused] = useState(false);
@@ -28,7 +30,7 @@ export function RobotExperience() {
   const [filmReady, setFilmReady] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
-  const idle = fallback && !clip && !paused && !reduced && lifecycle.visible && !imageFailed;
+  const idle = fallback && !lowPower && !clip && !paused && !reduced && lifecycle.visible && !imageFailed;
 
   const { pose, replay } = useRobotIntro(containerRef, ready, paused);
   useEffect(() => {
@@ -41,14 +43,14 @@ export function RobotExperience() {
       const desktop = matchMedia("(min-width: 768px)").matches;
       const firstVisit = hero?.hasAttribute("data-intro");
       if (desktop || reduced) finishIntro(element);
-      if (!reduced && !window.scrollY && !location.hash) {
+      if (!lowPower && !reduced && !window.scrollY && !location.hash && desktop) {
         setClip(desktop && firstVisit ? "activation" : "greeting");
       }
     };
     startFallback();
     hero?.addEventListener("intro:end", stopGreeting);
     return () => hero?.removeEventListener("intro:end", stopGreeting);
-  }, [containerRef, fallback, reduced]);
+  }, [containerRef, fallback, reduced, lowPower]);
 
   useEffect(() => {
     if (!clip || !filmReady) return;
@@ -84,15 +86,16 @@ export function RobotExperience() {
               data-visible={!ready}
             >
               {imageFailed ? (
-                <RobotIllustration />
+                <SceneBoundary onFailure={() => finishIntro(containerRef.current)}>
+                  <Suspense fallback={null}>
+                    <RobotIllustration />
+                  </Suspense>
+                </SceneBoundary>
               ) : (
-                <Image
-                  className="object-contain"
+                <RobotPoster
+                  hero
+                  clip={clip}
                   alt="Intellion’s smiling educational robot with open arms."
-                  src={`/images/intellion-${clip ?? "robot"}.webp`}
-                  fill
-                  unoptimized
-                  loading="eager"
                   onLoad={() => setFilmReady(Boolean(clip))}
                   onError={() => {
                     setClip(null);
