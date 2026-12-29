@@ -148,6 +148,7 @@ export function HomeFooter() {
         <div>
           <Link href="/" aria-label="Intellion Tech home"><Wordmark /></Link>
           <p>Engineering the next generation.</p>
+          <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
         </div>
         {columns.map(({title, links}) => (
           <div key={title}>

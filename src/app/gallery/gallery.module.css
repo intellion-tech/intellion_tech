@@ -242,7 +242,7 @@
   .intro h1 { margin-block: 1.2rem; font-size: min(10.1vw, 4.15rem) }
   .intro p { width: min(100%, 29rem); margin: auto; font-size: .96rem; line-height: 1.55 }
   .stack { width: min(77%, 20rem) }
-  .filters { display: grid; width: 100%; grid-template-columns: repeat(3,1fr); gap: .42rem }
+  .filters { display: grid; width: 100%; grid-template-columns: repeat(2,1fr); gap: .42rem }
   .filters button { padding-inline: .25rem; gap: .35rem; font-size: .8rem }
   .count { font-size: .75rem }
   .collection { padding-top: 1.55rem }

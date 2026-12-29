@@ -298,9 +298,6 @@ html:has(.mobile-sheet[open]) { overflow: hidden }
   visibility: hidden;
   opacity: 0;
 }
-@media (min-width: 48rem) {
-  .home-hero[data-intro=pending] .robot-experience { opacity: 0 }
-}
 .home-hero[data-intro] .hero-light { animation: activate .4s ease-out both }
 @keyframes activate { from {opacity: .15} to {opacity: 1} }
 @media (prefers-reduced-motion:no-preference) {
@@ -688,27 +685,6 @@ html:has(.mobile-sheet[open]) { overflow: hidden }
 @keyframes story-rise { from { opacity: .2; transform: translateY(2.4rem) } to { opacity: 1; transform: translateY(0) } }
 @keyframes story-title { from { clip-path: inset(0 0 86%); transform: translateY(1.5rem) } to { clip-path: inset(-5%); transform: none } }
 @keyframes connect { from { transform: scaleX(0) } to { transform: scaleX(1) } }
-
-/* Cover shader compilation with a frame rendered from the same chamber.
-   The real canvas takes over on its first frame, before the robot assembles. */
-@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
-  .home-hero[data-intro=pending]::after {
-    content: "";
-    position: absolute;
-    top: calc(50% + 39px);
-    left: 50%;
-    height: calc(1.13 * var(--robot-height));
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    background: center / contain no-repeat url("/images/intellion-chamber.webp");
-    pointer-events: none;
-    animation: chamber-start .42s .4s var(--ease-standard) both;
-  }
-}
-@keyframes chamber-start {
-  from { opacity: 0; clip-path: inset(90% 0 0); }
-  to { opacity: 1; clip-path: inset(0); }
-}
 
 /* Preserve the header above short route transitions. History stays native. */
 ::view-transition { pointer-events: none }

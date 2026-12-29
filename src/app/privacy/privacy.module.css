@@ -16,6 +16,7 @@
 .privacy h2 span::before { content: ""; width: 1.9rem; height: 2px; background: var(--sunrise) }
 .privacy article p + p,.privacy aside p { margin-top: 1rem }
 .privacy aside { margin-block: 2rem; padding: clamp(1.4rem,3vw,2.6rem); background: var(--ice); border-radius: 1.5rem }
+.privacy aside a { color: #204ed0; text-decoration: underline; text-underline-offset: .2em }
 @media (max-width: 48rem) {
   .privacy section { grid-template-columns: 1fr; gap: 1rem }
 }

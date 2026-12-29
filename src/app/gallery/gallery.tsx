@@ -77,12 +77,13 @@ function Viewer({ selection, close }: { selection: Selection; close: () => void 
 }
 
 const featured = photos.find(photo => photo.featured) ?? photos[0];
+const availableFilters = filters.filter(category =>
+  category === "All" || photos.some(photo => photo.categories.includes(category)));
 
 export function Gallery() {
   const [filter, setFilter] = useState<Filter>("All");
   const [selection, setSelection] = useState<Selection | null>(null);
   const visible = filter === "All" ? photos : photos.filter(photo => photo.categories.includes(filter));
-  const allButton = useRef<HTMLButtonElement>(null);
 
   return (
     <div className={styles.gallery}>
@@ -94,7 +95,7 @@ export function Gallery() {
               <span data-line>Inside the World</span>{" "}
               <span data-line>of <strong>Intellion Tech</strong></span>
             </h1>
-            <p data-copy>Explore the training activities, technology and project work that bring practical AI and robotics education to life.</p>
+            <p data-copy>Explore photos from a project exhibition, including a model traffic signal, an automated barrier and a door controlled by a card reader.</p>
           </div>
           {featured && (
             <button type="button" className={styles.stack} aria-haspopup="dialog"
@@ -123,10 +124,10 @@ export function Gallery() {
         <div className="horizon-width">
           <div className={styles.toolbar}>
             <div role="group" aria-label="Filter photos" className={styles.filters}>
-              {filters.map(category => {
+              {availableFilters.map(category => {
                 const Icon = icons[category];
                 return (
-                  <button key={category} type="button" ref={category === "All" ? allButton : undefined}
+                  <button key={category} type="button"
                     aria-pressed={filter === category} onClick={() => setFilter(category)}>
                     <Icon size={17} aria-hidden="true" />{category}
                   </button>
@@ -160,12 +161,8 @@ export function Gallery() {
           ) : (
             <div className={styles.empty}>
               <Camera size={34} aria-hidden="true" />
-              <h2>{filter === "All" ? "Our gallery is taking shape" : `No ${filter === "AI" ? filter : filter.toLowerCase()} photos yet`}</h2>
+              <h2>Our gallery is taking shape</h2>
               <p>We’ll add photos here as we document more activities and projects.</p>
-              {photos.length > 0 && <button className="horizon-button" type="button" onClick={() => {
-                setFilter("All");
-                allButton.current?.focus();
-              }}>View all photos <ArrowRight aria-hidden="true" /></button>}
             </div>
           )}
           <p className={styles.note}><ShieldCheck size={18} aria-hidden="true" />Gallery photos are shared with appropriate permission.</p>

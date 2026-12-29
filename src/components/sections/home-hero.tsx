@@ -32,7 +32,7 @@ const prepareIntro = `
   }
   const loading = setTimeout(() => {
     if (hero.dataset.intro === "pending") finish();
-  }, 2500);
+  }, 1200);
   hero.addEventListener("intro:end", () => {
     clearTimeout(loading);
     clearTimeout(deadline);
@@ -84,7 +84,7 @@ export function HomeHero() {
         </div>
         <div className="home-hero__details">
           <p className="home-hero__description">
-            We bring hands-on AI and robotics training to educational institutions in Pakistan, using their existing learning spaces.
+            Hands-on AI and robotics training for schools, colleges, universities and academies in Pakistan.
           </p>
           <div className="home-hero__actions">
             <Link href="/contact" className="horizon-button">Partner With Us <ArrowUpRight /></Link>

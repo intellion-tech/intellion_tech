@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { validateEnquiry, type Errors } from "./enquiry";
 import { neonStore } from "./neon-storage";
 import { fileStore } from "./storage";
+import { notifyNewEnquiry } from "./notification";
 
 // Cheap process-local attempt limits ahead of the shared database write limits.
 const limits = new Map<string, { count: number; until: number }>();
@@ -61,6 +62,7 @@ export async function submitEnquiry(form: FormData): Promise<SubmissionResult> {
     if (status === "duplicate")
       return { error: "This enquiry has already been recorded today. No additional request was created." } as const;
     if (status !== "stored") throw new Error("Unconfirmed enquiry");
+    if (mode === "neon" && process.env.VERCEL_ENV === "production") await notifyNewEnquiry();
     return { stored: true, synthetic } as const;
   } catch {
     return { error: "We couldn’t confirm the save. Your entries are still here. Please try again later." } as const;

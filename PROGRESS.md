@@ -2,7 +2,14 @@
 
 ## Current Checkpoint
 
-**Gallery complete at `/gallery`. The current revision includes Phases 16–18 and the Gallery. Deployment and hosted database migration remain separate steps.**
+**Website audit fixes.**
+
+- Updated Contact and About to address all institution types. The contact form asks visitors to choose their institution type and preserves the preselected school for old school demonstration links.
+- Published the approved company email on Contact, in the footer and in the Privacy Policy. The policy explains how to request access, correction or deletion and reflects the current manual retention practice.
+- The Gallery shows categories with photos, and the homepage shows the robot poster while the 3D scene loads. A slow scene releases the homepage intro after 1.2 seconds.
+- Enabled the production Vercel indexing setting. Preview and development builds keep their existing indexing restrictions.
+- Added optional enquiry alerts through Resend. Set a production `RESEND_API_KEY` and `ENQUIRY_ALERT_FROM` with a verified sender. The alert goes to the company email after a new enquiry is stored and contains no submission details. Delivery failures are recorded in Vercel logs, and the enquiry remains in Neon for review.
+- Verified the updated form and saved synthetic enquiries in desktop and mobile Chrome. Checked the legacy school link, gallery filters, public email and robot poster while scripts were delayed. The production build, ESLint and eight enquiry tests passed. The email request was checked against a simulated provider.
 
 ## Gallery — Exhibition photography
 

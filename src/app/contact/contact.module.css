@@ -51,6 +51,8 @@
 .contact h1 span { display: block; color: var(--sky) }
 .contact h1 b { color: var(--sunrise) }
 .lead { margin-top: 1.25rem; max-width: 43ch; color: var(--ice); font-size: clamp(1rem,1.35vw,1.25rem); line-height: 1.62 }
+.direct { margin-top: 1rem; color: var(--ice); font-size: .94rem }
+.direct a { color: var(--sky); text-decoration: underline; text-underline-offset: .2em }
 .scene { position: relative; margin: 1.45rem auto 0; max-width: 35rem }
 .scene button { display: block; position: relative; margin: auto; height: clamp(15rem,34svh,23rem); aspect-ratio: 760 / 955; border-radius: 40%; cursor: pointer }
 .scene span {
@@ -156,6 +158,7 @@
   .tag { font-size: .83rem; margin-bottom: 1rem; justify-self: start }
   .contact h1 { grid-column: 1/-1; font-size: 10.4vw; margin-bottom: 1rem }
   .lead { margin-top: 0; font-size: .94rem; line-height: 1.48 }
+  .direct { grid-column: 1/-1; grid-row: 4 }
   .scene { position: static; width: min(100%, 7.4rem); justify-self: end }
   .scene span { font-size: .82rem }
   .panel { padding: 1.4rem 1.2rem }

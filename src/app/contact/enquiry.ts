@@ -8,7 +8,7 @@ export const programs = [
 ] as const;
 
 export const steps = [
-  { label: "School", fields: ["institutionName", "institutionType", "studentCount", "city", "institutionLocation"] },
+  { label: "Institution", fields: ["institutionName", "institutionType", "studentCount", "city", "institutionLocation"] },
   { label: "Contact", fields: ["name", "designation", "email", "phone"] },
   { label: "Meeting", fields: ["program", "meetingDate", "message", "consent"] },
 ] as const;
@@ -39,7 +39,7 @@ export function validateEnquiry(form: FormData) {
       errors[key] = `Enter ${label} using up to 150 characters.`;
     return value;
   }
-  const institutionName = text("institutionName", "the school or institution name");
+  const institutionName = text("institutionName", "your institution’s name");
   const institutionType = read("institutionType");
   if (!institutionTypes.some(t => t === institutionType)) errors.institutionType = "Select an institution type.";
   const count = read("studentCount");
@@ -53,7 +53,7 @@ export function validateEnquiry(form: FormData) {
   if (email.length > 254 || !local || local.length > 64 || extra !== undefined ||
     /[\s<>(),;:"\\[\]]|^\.|\.\.|\.$/.test(local) || !domain?.includes(".") ||
     domain.split(".").some(label => !/^[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?$/u.test(label)))
-    errors.email = "Enter a valid official email address.";
+    errors.email = "Enter a valid work email address.";
   const rawPhone = read("phone");
   const phone = rawPhone.replace(/[ ()-]/g, "");
   if (!/^\+?\d{7,15}$/.test(phone) || rawPhone.length > 32 ||

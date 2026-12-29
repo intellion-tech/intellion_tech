@@ -4,6 +4,7 @@ import { SearchStructuredData } from "@/components/layout/search-structured-data
 import { ArrowUpRight } from "lucide-react";
 import Link from "@/components/ui/site-link";
 import { HomeFooter } from "@/components/sections/home-story";
+import { siteConfig } from "@/config/site";
 import styles from "./privacy.module.css";
 
 export const metadata = pageMetadata("/privacy");
@@ -12,7 +13,7 @@ const topics = [
   {
     title: "What the form asks for",
     copy: [
-      "We ask for your institution’s name, type, city, campus location and approximate student count. We also ask for your full name, designation, official email address, phone number, program interest and permission to contact you.",
+      "We ask for your institution’s name, type, city, campus location and approximate student count. We also ask for your name, job title, work email address, phone number, program interest and permission to contact you.",
       "You can include a preferred meeting date and additional requirements. Please give only a total student count. Leave out student names, contact details and individual records.",
     ],
   },
@@ -26,14 +27,14 @@ const topics = [
   {
     title: "Storage and access",
     copy: [
-      "The server records the form details, your consent and the time of receipt. The site supports a private Neon PostgreSQL database and private file storage for local installations. Only people with access to the configured storage can read these records. The form currently has no automatic email delivery or external customer management integration.",
-      "Records are kept until manually removed. There is currently no automatic deletion schedule.",
+      "Vercel hosts this website. The enquiry form stores your submission, consent and the time of receipt in a private Neon database. Access to the records is limited to people with permission to use that database.",
+      "We keep enquiry records until we remove them manually. You can email us to ask about an enquiry we hold or to request that we correct or remove it.",
     ],
   },
   {
     title: "Repeat requests and browser storage",
     copy: [
-      "The server checks for automated submissions and temporarily counts requests using a hash of your email address and phone number. The database also checks recent enquiries for the same contact details. A fingerprint of the submitted details prevents identical entries on the same UTC calendar day.",
+      "The form checks for automated and repeated submissions. Identical enquiries on the same UTC calendar day are recorded once.",
       "The homepage uses browser session storage to remember whether you have seen the robot introduction. The form does not save your answers in browser storage.",
     ],
   },
@@ -59,8 +60,8 @@ export default function PrivacyPage() {
             </section>
           ))}
           <aside data-rise>
-            <h2>Awaiting company confirmation</h2>
-            <p>Intellion Tech still needs to confirm its registered business details, privacy contact, process for access, correction and deletion requests, retention period, hosting providers and backup arrangements.</p>
+            <h2>Privacy requests</h2>
+            <p>Email <a href={`mailto:${siteConfig.contactEmail}?subject=Privacy%20request`}>{siteConfig.contactEmail}</a> to ask what information we hold about you or to request a correction or deletion. Include the email address you used for the enquiry so we can locate it. Please leave out student records and other sensitive information.</p>
           </aside>
           <Link className="horizon-button" href="/contact">Go to the enquiry form <ArrowUpRight /></Link>
         </article>

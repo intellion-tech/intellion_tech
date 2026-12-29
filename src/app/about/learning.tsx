@@ -39,7 +39,7 @@ function Blueprint({ vision }: { vision: boolean }) {
 const principles = [
   {
     heading: "Our Mission",
-    description: "To make practical AI and robotics education accessible to school students through hands-on learning, creativity and experimentation.",
+    description: "To make practical AI and robotics education accessible to students across schools, colleges, universities and academies through hands-on learning and experimentation.",
     example: "A student can change a line of code, run the robot again and see the effect of that decision immediately.",
   },
   {

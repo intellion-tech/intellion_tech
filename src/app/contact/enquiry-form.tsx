@@ -10,7 +10,16 @@ import { programs, steps, validateEnquiry, type Errors, type Field } from "./enq
 import styles from "./contact.module.css";
 
 export function EnquiryForm() {
-  return <Suspense fallback={<Form />}><EnquiryForRequest /></Suspense>;
+  return (
+    <Suspense fallback={
+      <div className={styles.panel} data-theme="light" aria-busy="true">
+        <h2>Institutional enquiry</h2>
+        <p role="status">Loading the enquiry form…</p>
+      </div>
+    }>
+      <EnquiryForRequest />
+    </Suspense>
+  );
 }
 
 function EnquiryForRequest() {
@@ -20,7 +29,6 @@ function EnquiryForRequest() {
 
 function Form({ demo = false }: { demo?: boolean }) {
   const [step, setStep] = useState(0);
-  const [institution, setInstitution] = useState("School");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [errors, setErrors] = useState<Errors>({});
@@ -28,7 +36,6 @@ function Form({ demo = false }: { demo?: boolean }) {
   const lock = useRef(false);
   const panel = useRef<HTMLDivElement>(null);
   const [focus, setFocus] = useState<{ id: string }>();
-  const school = institution === "School";
   const last = step === steps.length - 1;
 
   useEffect(() => {
@@ -112,7 +119,7 @@ function Form({ demo = false }: { demo?: boolean }) {
           <CircleCheck size={52} aria-hidden="true" />
           <h2 id="receipt" tabIndex={-1}>{saved === "synthetic" ? "Test enquiry saved" : "Enquiry received"}</h2>
           <p>{saved === "synthetic" ? "This test record is stored separately. No messages were sent." :
-            "Thank you. Your demonstration request has been recorded. A meeting date still needs to be agreed."}</p>
+            "Thank you. We’ll use the contact details you provided to follow up on your enquiry."}</p>
           <Link href="/programs" className="horizon-button">Explore programs <ArrowRight /></Link>
         </div>
       ) : (
@@ -123,14 +130,14 @@ function Form({ demo = false }: { demo?: boolean }) {
             setError("");
           }}>
           <div className={styles.top}>
-            <h2 id="formTitle" tabIndex={-1}>{school ? "School" : "Institutional"} enquiry</h2>
+            <h2 id="formTitle" tabIndex={-1}>Institutional enquiry</h2>
             <span aria-live="polite">Step 0{step + 1} / 03</span>
           </div>
           <ol className={styles.steps} aria-label="Enquiry progress">
             {steps.map((s,i) => (
               <li key={s.label} aria-current={i === step ? "step" : undefined} data-done={i < step}>
                 <span>{i < step ? <Check size={16} aria-label="Complete" /> : i + 1}</span>
-                {i === 0 && !school ? "Institution" : s.label}
+                {s.label}
               </li>
             ))}
           </ol>
@@ -140,23 +147,24 @@ function Form({ demo = false }: { demo?: boolean }) {
           </div>
           <fieldset hidden={step !== 0} disabled={pending}>
             <legend className="sr-only">Institution details</legend>
-            {field("institutionName", school ? "School name" : "Institution name",
+            {field("institutionName", "Institution name",
               <input {...attrs("institutionName")} autoComplete="organization" placeholder="Full name of your institution" maxLength={150} />, true)}
             {field("institutionType", "Institution type",
-              <select {...attrs("institutionType")} value={institution} onChange={e => setInstitution(e.target.value)}>
+              <select {...attrs("institutionType")} defaultValue={demo ? "School" : ""}>
+                <option disabled value="">Choose an institution type</option>
                 {institutionTypes.map(type => <option key={type}>{type}</option>)}
               </select>)}
             {field("studentCount", "Approx. number of students",
               <input {...attrs("studentCount")} inputMode="numeric" maxLength={8} placeholder="e.g. 500" />)}
             {field("city", "City", <input {...attrs("city")} autoComplete="address-level2" maxLength={150} placeholder="City or town" />, true)}
-            {field("institutionLocation", school ? "School location" : "Institution location",
+            {field("institutionLocation", "Campus location",
               <input {...attrs("institutionLocation")} maxLength={150} autoComplete="street-address" placeholder="Campus address or area" />, true)}
           </fieldset>
           <fieldset hidden={step !== 1} disabled={pending}>
             <legend className="sr-only">Your contact details</legend>
             {field("name","Contact person’s full name", <input {...attrs("name")} autoComplete="name" maxLength={150} placeholder="Full name" />, true)}
             {field("designation","Designation", <input {...attrs("designation")} autoComplete="organization-title" maxLength={150} placeholder="e.g. Principal" />, true)}
-            {field("email","Official email address", <input {...attrs("email")} type="email" maxLength={254} autoComplete="email" placeholder="name@school.edu" />, true)}
+            {field("email","Work email address", <input {...attrs("email")} type="email" maxLength={254} autoComplete="email" placeholder="name@institution.edu" />, true)}
             {field("phone","Phone number", <input {...attrs("phone")} type="tel" autoComplete="tel" maxLength={32} placeholder="Include your country code" />, true)}
           </fieldset>
           <fieldset hidden={step !== 2} disabled={pending}>
@@ -190,7 +198,7 @@ function Form({ demo = false }: { demo?: boolean }) {
             {step > 0 && <button type="button" onClick={() => go(step-1)} disabled={pending}><ArrowLeft /> Back</button>}
             <button type="submit" className="horizon-button" disabled={pending}>
               {pending ? <>Saving… <LoaderCircle className={styles.spin} /></> :
-                last ? <>Request {school ? "a School" : "an Institutional"} Demonstration <ArrowUpRight /></> : <>Continue <ArrowRight /></>}
+                last ? <>Send enquiry <ArrowUpRight /></> : <>Continue <ArrowRight /></>}
             </button>
           </div>
           <div className={styles.note}>
