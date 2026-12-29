@@ -22,7 +22,7 @@ export function ClassroomPhoto() {
 
   const photo = (
     <Image src={classroom} fill sizes="(max-width: 800px) 88vw, 42vw"
-      alt="Three students at a workbench assembling a robot with red components"
+      alt="Illustrative photo of three students assembling a robot with red components at a workbench"
       loading="eager" />
   );
   return (

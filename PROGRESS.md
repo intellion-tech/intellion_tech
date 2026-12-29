@@ -2,8 +2,33 @@
 
 ## Current Checkpoint
 
-**Website audit fixes.**
+**Other Trainings page and Programs dropdown complete.**
 
+- The desktop and mobile Programs menus list Coding and Electronics and Other Trainings as separate items. Coding and Electronics matches the title of the guide at `/programs/electronics`.
+- Added `/programs/other-trainings` with illustrative examples for FPGA and Digital Logic and Computer Vision. The Programs overview links to the new page and retains its supporting topic summaries.
+- Verified the five menu items in order, keyboard navigation, topic content and responsive layout at 320, 390, 1024 and 1440 pixels. Axe reported no violations in the tested WCAG A and AA checks. Checked the canonical URL and sitemap entry.
+- TypeScript, ESLint, production build and all eight enquiry tests passed.
+
+## Program terminology update
+
+**Removed STEM wording from the website.**
+
+- The Programs overview and homepage describe Electronics as a supporting topic. The Coding and Electronics guide moved to `/programs/electronics`, with a permanent redirect from its old URL.
+- Updated navigation, model labels, internal links, search metadata and the sitemap. The Programs overview and Electronics guide use the existing brand preview image in place of the two outdated share images.
+- Verified the redirect, sitemap, links, and absence of STEM wording on all 11 public pages. Checked the Electronics selector and guide layout in Chrome at 320, 390, 1024 and 1440 pixels. TypeScript, ESLint and the production build passed locally.
+
+## Other Trainings update
+
+**Other Trainings added to Programs.**
+
+- Added Programming, Electronics and STEM, FPGA and Digital Logic, and Computer Vision under Other Trainings, immediately after the two core programs. Programming and Electronics and STEM remain supporting areas. FPGA and Digital Logic and Computer Vision are labelled as illustrative topics pending confirmation of availability.
+- Preserved the AI and Robotics classroom demos, the Coding and STEM guide link, and the rest of the Programs page. Verified the section order, topic labels, guide links and keyboard controls in Chrome at 320, 390, 768 and 1440 pixels. Axe reported no violations in the tested WCAG A and AA checks.
+- The production build, TypeScript, ESLint and all eight enquiry tests passed locally. No push or deployment.
+
+## Website audit fixes
+
+- Removed the on-page classroom photo credits from Home and About. The photo source and license are recorded in the asset table below.
+- Simplified section labels across the site. Topic labels use sentence case and a short orange accent. Removed decorative section numbers and labels that repeated their headings.
 - Updated Contact and About to address all institution types. The contact form asks visitors to choose their institution type and preserves the preselected school for old school demonstration links.
 - Published the approved company email on Contact, in the footer and in the Privacy Policy. The policy explains how to request access, correction or deletion and reflects the current manual retention practice.
 - The Gallery shows categories with photos, and the homepage shows the robot poster while the 3D scene loads. A slow scene releases the homepage intro after 1.2 seconds.
@@ -572,7 +597,7 @@ The `motion`, `optimize-image-priority` and `css-layout` Modern Web Guidance ref
 
 | Asset | Source | Licensing status |
 | --- | --- | --- |
-| Classroom illustration | `public/images/robotics-classroom-illustration.jpg`; Vanessa Loring via [Pexels photo 7869134](https://www.pexels.com/photo/children-creating-machines-7869134/) | Free stock photo used under the [Pexels license](https://www.pexels.com/license/); visible caption identifies it as illustrative and not an Intellion Tech classroom |
+| Classroom illustration | `public/images/robotics-classroom-illustration.jpg`, Vanessa Loring via [Pexels photo 7869134](https://www.pexels.com/photo/children-creating-machines-7869134/) | Free stock photo under the [Pexels license](https://www.pexels.com/license/), which permits use without attribution. The image description identifies it as illustrative. |
 | Editorial layout and reveal | Original implementation in `src/components/sections/about-intellion.tsx` and `src/app/globals.css` | Original in-repo work; no third-party component or animation asset required |
 
 ## Completed in Phase 6

@@ -376,13 +376,12 @@ html:has(.mobile-sheet[open]) { overflow: hidden }
 .chapter {
   display: flex;
   align-items: center;
-  gap: .75rem;
-  margin-bottom: 1.7rem;
-  font: 500 .8rem/1.5 var(--font-plex-mono);
-  text-transform: uppercase;
-  letter-spacing: .115em;
+  gap: .55rem;
+  margin-bottom: 1rem;
+  font: 650 .875rem/1.45 var(--font-inter);
+  letter-spacing: .01em;
 }
-.chapter::before { content: ""; width: 2.5rem; height: 2px; background: var(--sunrise) }
+.chapter::before { content: ""; flex: 0 0 1.1rem; height: 2px; border-radius: 2px; background: var(--sunrise) }
 .home-about,.home-programs,.home-institutions { padding-block: var(--space-section) }
 .home-about {
   background: radial-gradient(ellipse at 75% 65%, #1356d768,transparent 56%), linear-gradient(transparent, #0a2044);
@@ -408,17 +407,9 @@ html:has(.mobile-sheet[open]) { overflow: hidden }
 .guide-dock::after { transform: rotate(-22deg) scale(1.14,.77); border: 1px solid #22d3ee35 }
 .guide-dock figure {
   position: absolute;
-  inset: 0 0 2.5rem;
+  inset: 0;
 }
 .guide-dock figure img { object-fit: cover; border-radius: 1.6rem }
-.guide-dock figcaption {
-  position: absolute;
-  top: 100%;
-  margin-top: .65rem;
-  font-size: .76rem;
-  color: var(--ice);
-}
-.guide-dock a { text-decoration: underline; text-underline-offset: .22em }
 [data-guided=true] .guide-dock figure { display: none }
 .opening-story:not([data-guided]) .guide-dock::before,
 .opening-story:not([data-guided]) .guide-dock::after { display: none }
@@ -430,7 +421,6 @@ html:has(.mobile-sheet[open]) { overflow: hidden }
   justify-content: space-between;
   align-items: center;
 }
-.home-programs .chapter { margin-bottom: clamp(1rem, 1.4vw, 1.5rem) }
 .home-programs h2 { font-size: clamp(2.25rem, 4.75vw, 4.85rem); line-height: 1.09 }
 .home-programs h2 span { position: relative }
 .home-programs h2 svg { position: absolute; left: -4%; top: 96%; width: 106%; color: var(--sunrise) }
@@ -652,7 +642,6 @@ html:has(.mobile-sheet[open]) { overflow: hidden }
   .home-about .horizon-width { display: flex; flex-direction: column; align-items: stretch }
   .guide-dock { margin-top: 2.2rem; aspect-ratio: 1.38 }
   .home-about { background: radial-gradient(ellipse at 120% 65%,#103b86,transparent 70%) }
-  .chapter { font-size: .73rem; margin-bottom: 1.2rem }
   .collaboration { display: block; text-align: left; margin-top: 2.8rem }
   .collaboration > div:not(.collaboration-wire) { display: grid; grid-template-columns: 31% 1fr; gap: 0 .85rem }
   .collaboration .circuit { width: 100%; grid-row: 1/3; align-self: start; margin-top: .12rem }

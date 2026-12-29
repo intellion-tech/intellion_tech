@@ -35,7 +35,6 @@ export function Leadership() {
     <section className={styles.people} aria-labelledby="leadership-title" data-theme="light">
       <div className="horizon-width">
         <div className={styles.leaders} data-rise>
-          <p className="chapter">05 / Our team</p>
           <h2 id="leadership-title">Leadership<span>.</span></h2>
         </div>
         <h3>Founders</h3>

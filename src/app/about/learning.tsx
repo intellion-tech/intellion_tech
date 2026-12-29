@@ -56,7 +56,6 @@ export function Principles() {
         <article key={heading}>
           <div data-rise>
             <Blueprint vision={i === 1} />
-            <p className={styles.index}>02 / {i === 0 ? "Purpose" : "Ambition"}</p>
             <h2>{heading}.</h2>
             <p>{description}</p>
             <details>
@@ -98,7 +97,7 @@ export function Values() {
     <section className={styles.values} data-theme="light" aria-labelledby="values-title">
       <div className="horizon-width">
         <div data-rise>
-          <p className="chapter">03 / Our core values</p>
+          <p className="chapter">Our values</p>
           <h2 id="values-title">What Guides <br /><em>Our Work.</em></h2>
         </div>
         <div className={styles.valueList} data-rise>
@@ -131,7 +130,7 @@ export function Philosophy() {
     <section className={styles.philosophy} aria-labelledby="philosophy-title">
       <div className="horizon-width">
         <div data-rise>
-          <p className="chapter">04 / Educational philosophy</p>
+          <p className="chapter">How we teach</p>
           <h2 id="philosophy-title">Students Learn Better <em>When They Build.</em></h2>
           <p>Building something together gives students a reason to question their assumptions. They compare evidence, explain their thinking and work as a team to solve practical problems.</p>
         </div>

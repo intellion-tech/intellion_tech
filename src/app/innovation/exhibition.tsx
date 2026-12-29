@@ -13,7 +13,7 @@ function ProjectGallery({ projects, inspect }: { projects: readonly VerifiedProj
   return (
     <section className={styles.gallery} data-theme="light" aria-labelledby="gallery-heading">
       <div className="horizon-width">
-        <p className={styles.label}>03 / Project gallery</p>
+        <p className="chapter">Project gallery</p>
         <h2 id="gallery-heading">Inside the <em>builds.</em></h2>
         <p>These illustrative educational examples show how the parts fit together. Select a project to examine it in the viewer.</p>
         <div className={styles.shelf} data-sequence>
@@ -57,7 +57,7 @@ export function Exhibition({ projects }: { projects: readonly VerifiedProject[] 
         <div className="horizon-width">
           <div className={styles.heading}>
             <div>
-              <p className={styles.label}>01 / Interactive exhibition</p>
+              <p className="chapter">Interactive exhibition</p>
               <h2 id="exhibit-title">How does <em>it work?</em></h2>
             </div>
             <p>Three illustrative educational projects. Select a numbered point to see what each component does.</p>
@@ -76,13 +76,13 @@ export function Exhibition({ projects }: { projects: readonly VerifiedProject[] 
       <section className={styles.lessons} aria-labelledby="lessons-title">
         <div className="horizon-width">
           <div data-rise>
-            <p className={styles.label}>02 / What students learn</p>
+            <p className="chapter">What students learn</p>
             <h2 id="lessons-title">Put theory <em>to the test.</em></h2>
           </div>
           <div>
-            {exhibits.map(({id,short,lesson,challenge},i) => (
+            {exhibits.map(({id,short,lesson,challenge}) => (
               <article key={id} data-rise>
-                <p>0{i+1} / {short}</p>
+                <p>{short}</p>
                 <h3>{lesson}</h3>
                 <p>{challenge}</p>
               </article>

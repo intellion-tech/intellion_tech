@@ -18,10 +18,10 @@ export const pages = {
     imageAlt: "An illustrated AI processor with layers of electronic components",
   },
   "/programs": {
-    title: "AI, Robotics & STEM Programs | Intellion Tech",
-    description: "Explore AI and robotics programs for institutions in Pakistan, with practical activities in coding, electronics and STEM and examples of how students progress.",
+    title: "AI & Robotics Programs | Intellion Tech",
+    description: "Explore AI and robotics programs for institutions in Pakistan, with practical activities in coding and electronics and examples of how students progress.",
     label: "Training programs",
-    image: "programs",
+    image: "home",
     imageAlt: "An educational robot mascot representing Intellion Tech’s training programs",
   },
   "/programs/ai": {
@@ -38,12 +38,19 @@ export const pages = {
     image: "robotics",
     imageAlt: "A programmable robotic arm with a gripper and mechanical joints",
   },
-  "/programs/stem": {
-    title: "Coding, Electronics & STEM Education | Intellion Tech",
-    description: "See how Intellion Tech brings STEM education to AI and robotics programs in Pakistan through coding, circuits and microcontroller projects.",
-    label: "Coding and STEM",
-    image: "stem",
-    imageAlt: "An illustrated microcontroller for coding and electronics projects",
+  "/programs/electronics": {
+    title: "Coding & Electronics Education | Intellion Tech",
+    description: "See how programming, circuits and microcontroller projects support AI and robotics education at institutions in Pakistan.",
+    label: "Coding and Electronics",
+    image: "home",
+    imageAlt: "Intellion Tech’s robot mascot in its illuminated portal",
+  },
+  "/programs/other-trainings": {
+    title: "Other Trainings | Intellion Tech",
+    description: "Explore illustrative examples in FPGA and digital logic and computer vision, from a simple logic circuit to detecting an object in a video frame.",
+    label: "Other Trainings",
+    image: "home",
+    imageAlt: "Intellion Tech’s robot mascot in its illuminated portal",
   },
   "/for-institutions": {
     title: "Institutional AI & Robotics Partnerships | Intellion Tech",

@@ -9,12 +9,9 @@ export function AboutIntellion() {
           <div data-photo className={styles.photo}>
             <ClassroomPhoto />
           </div>
-          <figcaption>
-            Illustrative classroom photo by <a href="https://www.pexels.com/photo/children-creating-machines-7869134/">Vanessa Loring / Pexels</a>
-          </figcaption>
         </figure>
         <div data-rise>
-          <p className="chapter">01 / Our story</p>
+          <p className="chapter">Our story</p>
           <h2 id="story-title">Why We Started <em>Intellion Tech.</em></h2>
           <p>Reading about a sensor is one thing. Wiring it to a robot and figuring out why the robot missed a turn gives students a different kind of understanding.</p>
           <p>We started Intellion Tech to give students more chances to learn that way. Through partnerships with schools, colleges, universities and academies, we bring dedicated trainers, a structured curriculum and robotics equipment into existing learning spaces.</p>

@@ -34,7 +34,10 @@ const nextConfig: NextConfig = {
     serverActions: { bodySizeLimit: "32kb" },
   },
   async redirects() {
-    return [{ source: "/for-schools", destination: "/for-institutions", permanent: true }];
+    return [
+      { source: "/for-schools", destination: "/for-institutions", permanent: true },
+      { source: "/programs/stem", destination: "/programs/electronics", permanent: true },
+    ];
   },
   compiler: {
     async runAfterProductionCompile({ distDir }) {

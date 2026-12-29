@@ -47,15 +47,14 @@ export default function PrivacyPage() {
       <EditorialMotion className={styles.privacy}>
         <header>
           <div className="horizon-width">
-            <p className="chapter">Website information</p>
             <h1 data-line>Privacy <span>Policy</span></h1>
             <p data-copy>How Intellion Tech handles information when you visit this website or request a demonstration for your institution.</p>
           </div>
         </header>
         <article className="horizon-width">
-          {topics.map(({ title, copy }, index) => (
+          {topics.map(({ title, copy }) => (
             <section data-rise key={title}>
-              <h2><span aria-hidden="true">0{index+1} / </span>{title}</h2>
+              <h2>{title}</h2>
               <div>{copy.map(text => <p key={text}>{text}</p>)}</div>
             </section>
           ))}

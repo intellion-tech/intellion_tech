@@ -58,7 +58,7 @@ function Assembly({ subject, focus, angle, reduced }: Props) {
     };
     // Frame the same assembly at every size. Move the camera only on input.
     // Follow the selected model a little way toward the centre, then settle.
-    const direction = focus === "ai" ? -1 : focus === "stem" ? 1 : 0;
+    const direction = focus === "ai" ? -1 : focus === "electronics" ? 1 : 0;
     cameraFocus.current = step(cameraFocus.current, direction * .42);
     camera.position.x = step(camera.position.x, target.current.x + cameraFocus.current);
     camera.position.y = step(camera.position.y, 1.6 + target.current.y);
@@ -77,7 +77,7 @@ function Assembly({ subject, focus, angle, reduced }: Props) {
     }
     place(robot.current, "robotics", 0, -.19, 0, 1.09, 1.26);
     place(network.current, "ai", -2.67, 1.45, -.65, .55, 1.38);
-    place(board.current, "stem", 2.82, -1.25, .75, .59, subject ? 1.26 : 1.42);
+    place(board.current, "electronics", 2.82, -1.25, .75, .59, subject ? 1.26 : 1.42);
   });
 
   return (
@@ -101,7 +101,7 @@ function Assembly({ subject, focus, angle, reduced }: Props) {
             <NeuralNetwork preview />
           </group>
         )}
-        {(!subject || subject === "stem") && (
+        {(!subject || subject === "electronics") && (
           <group ref={board} scale={subject ? 1 : .52} position={subject ? [0, 0, 0] : [2.82, -1.25, .75]} rotation={[.18, -.37, -.22]}>
             <group position-y={subject ? -.52 : 0}><Microcontroller /></group>
             {subject && <group position={[.45, 1.6, .15]} scale={.42} rotation-z={.16}><CodeSymbols outward /></group>}

@@ -16,10 +16,10 @@
 | --- | --- |
 | `/` | AI and robotics training for educational institutions in Pakistan |
 | `/about` | Intellion Tech and its practical approach to technology education |
-| `/programs` | AI, robotics and supporting STEM programs |
+| `/programs` | AI and robotics programs with supporting coding and electronics activities |
 | `/programs/ai` | Artificial intelligence education and practical classroom activities |
 | `/programs/robotics` | Robotics education, sensors, motors and prototypes |
-| `/programs/stem` | Coding, electronics and STEM education |
+| `/programs/electronics` | Coding and electronics education |
 | `/for-institutions` | Institutional robotics partnerships, facilities and scheduling |
 | `/innovation` | Illustrative student robotics projects |
 | `/contact` | Institutional enquiries and demonstrations |

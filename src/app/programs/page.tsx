@@ -19,7 +19,6 @@ export default function ProgramsPage() {
       <section className={styles.levels} data-theme="light" aria-labelledby="levels-title">
         <div className="horizon-width">
           <div data-rise>
-            <p className={styles.kicker}>05 / Suggested learning levels</p>
             <h2 id="levels-title">One idea.<br /><em>Three levels.</em></h2>
             <p>Follow a classroom sorting project from a first observation to a working machine. These examples can be adapted to students’ experience.</p>
           </div>

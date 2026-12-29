@@ -92,9 +92,11 @@ export function LearningJourney() {
     <section id="learning-journey" data-theme="light" aria-labelledby="journey-title"
       className={styles.section} data-horizontal={desktop} data-enhanced={enhanced}>
       <ContentContainer width="wide">
-        <div className={styles.label}>04 / THE LEARNING EXPERIENCE</div>
         <header className={styles.intro}>
-          <h2 id="journey-title">From Curious Minds <br />to <span>Confident Creators</span><i>.</i></h2>
+          <div>
+            <p className="chapter">Learning journey</p>
+            <h2 id="journey-title">From Curious Minds <br />to <span>Confident Creators</span><i>.</i></h2>
+          </div>
           <p>Every innovation begins with curiosity. Our practical learning approach helps students turn their ideas into working technology.</p>
         </header>
         <div className={styles.story}>

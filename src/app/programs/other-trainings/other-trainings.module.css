@@ -1,0 +1,96 @@
+.header {
+  padding-block: clamp(7rem, 12vw, 10rem) clamp(3.25rem, 5.5vw, 5.5rem);
+  background: radial-gradient(ellipse at 82% 110%, #174da1, transparent 63%), var(--ocean);
+  color: var(--cloud);
+}
+
+.header a { width: fit-content }
+.header h1 {
+  font: 650 clamp(2.75rem, 8vw, 6.5rem)/1.05 var(--font-sora);
+  letter-spacing: -.065em;
+}
+.header h1 em { color: var(--sky); font-style: normal }
+.header p {
+  max-width: 54ch;
+  margin-top: 1.2rem;
+  color: #d6e6fa;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.topicCopy h2 + p {
+  max-width: 49ch;
+  margin-top: 1.35rem;
+  font-size: clamp(1rem, 1.25vw, 1.19rem);
+  line-height: 1.65;
+}
+
+.logic, .frame {
+  border: 1px solid #8ccef44d;
+  border-radius: 1rem;
+  background: repeating-linear-gradient(0deg, transparent 0 19px, #38bdf816 19px 20px),
+    repeating-linear-gradient(90deg, transparent 0 19px, #38bdf816 19px 20px), #071528a6;
+}
+
+.logic {
+  --wire: clamp(.6rem, 2.5vw, 1.35rem);
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  align-items: center;
+  gap: var(--wire);
+  padding: clamp(.65rem, 3vw, 1.8rem);
+  min-height: 11rem;
+  font: 500 clamp(.75rem, 1.25vw, 1rem)/1.35 var(--font-plex-mono);
+}
+.inputs { display: grid; gap: 1rem }
+.inputs span, .output, .gate {
+  position: relative;
+  display: grid;
+  place-content: center;
+  min-height: 2.45rem;
+  padding: .25rem;
+  border: 1px solid #72b6e5a6;
+  background: var(--ocean);
+  text-align: center;
+  border-radius: .4rem;
+}
+.logic b { color: var(--sky) }
+.inputs span::after, .output::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  width: var(--wire);
+  height: 2px;
+  background: var(--sky);
+}
+.inputs span::after { left: 100% }
+.output::before { right: 100% }
+.gate {
+  min-height: 6.5rem;
+  border: 2px solid var(--sky);
+  border-radius: .4rem 3rem 3rem .4rem;
+  background: #164ba8;
+  color: white;
+}
+
+.frame { position: relative; overflow: hidden }
+.frame img { width: 100%; height: auto }
+.detection {
+  position: absolute;
+  inset: 20% 12% 6% 12%;
+  border: 2px solid var(--sky);
+}
+.detection span {
+  position: absolute;
+  inset: auto auto 100% -2px;
+  padding: .28em .65em;
+  background: var(--sky);
+  color: var(--ocean);
+  font: 600 .8rem/1.35 var(--font-plex-mono);
+}
+.caption {
+  margin-top: .9rem;
+  color: #d6e6fa;
+  font-size: .9rem;
+  line-height: 1.55;
+}

@@ -58,18 +58,18 @@ export const trainingPrograms: readonly TrainingProgram[] = [
     ],
     activity:
       "Break a maze challenge into smaller steps, create a solution using sequences, loops and conditions, then debug unexpected behavior.",
-    href: "/programs/stem",
-    linkLabel: "Explore Coding and STEM",
+    href: "/programs/electronics",
+    linkLabel: "Explore Coding and Electronics",
     visualDescription:
       "Three-dimensional code brackets and a division symbol representing structured thinking and programming fundamentals.",
   },
   {
     id: "electronics",
     number: "04",
-    title: "Electronics and STEM",
+    title: "Electronics",
     category: "Supporting learning area",
     description:
-      "Electronics and STEM learning reveal the systems inside student projects. Learners investigate how components work together, make connections between scientific ideas and engineering decisions, and test their assumptions.",
+      "Electronics reveals how student projects work. Learners investigate how components work together, connect scientific ideas to engineering decisions, and test their assumptions.",
     learningAreas: [
       "Basic circuits",
       "Microcontrollers",
@@ -78,8 +78,8 @@ export const trainingPrograms: readonly TrainingProgram[] = [
     ],
     activity:
       "Assemble a simple microcontroller circuit, connect a sensor or actuator and document how changes to the circuit affect its behavior.",
-    href: "/programs/stem",
-    linkLabel: "Explore Coding and STEM",
+    href: "/programs/electronics",
+    linkLabel: "Explore Coding and Electronics",
     visualDescription:
       "A three-dimensional microcontroller board with a central processor, metal pins and illuminated circuit pathways.",
   },

@@ -18,22 +18,44 @@ export const levels = [
   },
 ];
 
-export const supportingAreas = [
+export const additionalTrainingTopics = [
   {
-    name: "Programming and coding",
-    text: "A loop can check a sensor again and again. A condition can tell a robot when to turn. The same tools help students prepare data and test AI predictions.",
+    id: "fpga",
+    name: "FPGA and Digital Logic",
+    text: "Explore how logic gates turn inputs into outputs, how gates combine into circuits and how programmable hardware can be configured to use those circuits.",
+    activity: "Imagine a light controlled by two switches. An AND gate turns it on only when both switches are on. Predict the result for each switch combination, then sketch how you could add a third switch.",
+    illustrative: true,
   },
   {
-    name: "Electronics and STEM",
-    text: "Students trace a signal from a sensor through a microcontroller to a motor. Measuring light, distance and speed connects science and maths to the machines they build.",
+    id: "vision",
+    name: "Computer Vision",
+    text: "Explore how computers look for patterns in images and video. Basic image processing can highlight edges, while object detection locates and labels objects in a frame.",
+    activity: "Compare two frames of a moving robot car. Mark the edges in each frame, then draw a box around the car. Compare where the box moves and see what changes when part of the car is hidden.",
+    illustrative: true,
   },
-];
+] as const;
+
+export const otherTrainings = [
+  {
+    id: "programming",
+    name: "Programming",
+    text: "Learn programming fundamentals by breaking problems into steps and testing solutions with loops and conditions. Apply the same thinking to programming robots and testing AI predictions.",
+    illustrative: false,
+  },
+  {
+    id: "electronics",
+    name: "Electronics",
+    text: "Explore basic electronics and circuits through practical engineering activities. Trace a signal from a sensor to a motor, or measure light, distance and speed.",
+    illustrative: false,
+  },
+  ...additionalTrainingTopics,
+] as const;
 
 export const curriculum = {
   ai: {
     title: getTrainingProgram("ai").title,
     lines: ["Artificial", "Intelligence"],
-    label: "01 / Core program",
+    label: "Core program",
     intro: "How does a machine learn to recognise a sound? Students turn everyday examples into data, train a model and investigate the predictions it gets wrong.",
     summary: "Artificial intelligence helps software recognise patterns in data. Students compare systems that follow written rules with machine learning models that learn from examples. They explore uses such as speech recognition and ask how bias and privacy affect responsible AI use.",
     objectives: [
@@ -56,7 +78,7 @@ export const curriculum = {
   robotics: {
     title: getTrainingProgram("robotics").title,
     lines: ["Robotics"],
-    label: "02 / Core program",
+    label: "Core program",
     intro: "What makes a robot stop at the edge of a desk? Students connect sensors, code and moving parts to build machines that respond to the world around them.",
     summary: "A robot senses its surroundings, follows a program and acts. Students wire electronic components, read sensors and control actuators such as motors. They program repeated actions, then tackle engineering challenges like stopping a rover before it reaches an obstacle.",
     objectives: [
@@ -76,9 +98,9 @@ export const curriculum = {
     ],
     skills: ["Mechanical design", "Sensor calibration", "Control logic", "Iterative testing"],
   },
-  stem: {
-    title: "Coding and STEM",
-    lines: ["Coding", "and STEM"],
+  electronics: {
+    title: "Coding and Electronics",
+    lines: ["Coding and", "Electronics"],
     label: "Supporting learning areas",
     intro: "A few lines of code can turn a light reading into a working night light. Students combine programming, electronics and measurement to connect their ideas to real devices.",
     objectives: [

@@ -1,8 +1,15 @@
 import Link from "@/components/ui/site-link";
-import { ArrowUpRight, CircuitBoard, CodeXml } from "lucide-react";
-import { curriculum, supportingAreas } from "@/data/curriculum";
+import { ArrowUpRight, CircuitBoard, CodeXml, Cpu, ScanLine } from "lucide-react";
+import { curriculum, otherTrainings } from "@/data/curriculum";
 import { Classifier, Rover } from "@/app/programs/experiments";
 import styles from "@/app/programs/programs.module.css";
+
+const trainingIcons = {
+  programming: CodeXml,
+  electronics: CircuitBoard,
+  fpga: Cpu,
+  vision: ScanLine,
+};
 
 export function TrainingPrograms() {
   return (
@@ -12,7 +19,7 @@ export function TrainingPrograms() {
           {(["ai", "robotics"] as const).map(id => (
             <article data-rise key={id}>
               <div>
-                <p className={styles.kicker}>{curriculum[id].label}</p>
+                <p className="chapter">{curriculum[id].label}</p>
                 <h2>{curriculum[id].title}<em>.</em></h2>
                 <p>{curriculum[id].summary}</p>
                 <Link className="horizon-button" href={"/programs/" + id}>
@@ -24,24 +31,30 @@ export function TrainingPrograms() {
           ))}
         </div>
       </section>
-      <section className={styles.support} aria-labelledby="support-title">
+      <section id="other-trainings" className={styles.support} aria-labelledby="other-trainings-title">
         <div className="horizon-width" data-rise>
           <div>
-            <p className={styles.kicker}>03 / Supporting learning areas</p>
-            <h2 id="support-title">What makes <em>it work?</em></h2>
-            <Link className="horizon-button warm" href="/programs/stem">
-              Explore Coding and STEM <ArrowUpRight aria-hidden="true" />
+            <h2 id="other-trainings-title">Other <em>Trainings</em></h2>
+            <Link className="horizon-button warm" href="/programs/electronics">
+              Explore Coding and Electronics <ArrowUpRight aria-hidden="true" />
+            </Link>
+            <Link className={styles.next} href="/programs/other-trainings">
+              Explore FPGA and Computer Vision <ArrowUpRight aria-hidden="true" />
             </Link>
           </div>
-          <div>
-            {supportingAreas.map(({ name, text }, index) => (
-              <article key={name}>
-                {index ? <CircuitBoard aria-hidden="true" /> : <CodeXml aria-hidden="true" />}
-                <h3>{name}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
+          <ul className={styles.supportTopics} role="list">
+            {otherTrainings.map(({ id, name, text, illustrative }) => {
+              const Icon = trainingIcons[id];
+              return (
+                <li key={id}>
+                  <Icon aria-hidden="true" />
+                  <h3>{name}</h3>
+                  {illustrative && <p className={styles.topicStatus}>Illustrative topic</p>}
+                  <p>{text}</p>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
     </>

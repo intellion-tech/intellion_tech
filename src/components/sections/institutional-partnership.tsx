@@ -44,7 +44,7 @@ export function InstitutionalPartnership() {
 
         <div className="partnership-journey">
           <div data-rise className="partnership-journey__intro">
-            <p className="partnership-journey__eyebrow">The partnership journey</p>
+            <p className="chapter">Partnership process</p>
             <h2>From consultation to confident delivery.</h2>
             <p>
               We plan each program with your team, from choosing a learning space

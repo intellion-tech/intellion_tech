@@ -21,7 +21,7 @@ export function Hero({ subject }: { subject?: Subject }) {
               </Fragment>
             ))}
           </h1>
-          <p data-copy>{course?.intro ?? "Practical AI and robotics programs for educational institutions in Pakistan, with coding and STEM activities that help students build and test their ideas."}</p>
+          <p data-copy>{course?.intro ?? "Practical AI and robotics programs for educational institutions in Pakistan, with coding and electronics activities that help students build and test their ideas."}</p>
           <div data-copy className={styles.actions}>
             <Link className="horizon-button warm" href={course ? "#curriculum" : "#training-programs"}>
               {course ? "Explore curriculum" : "Explore programs"} <ArrowDown aria-hidden="true" />

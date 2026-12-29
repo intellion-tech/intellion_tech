@@ -31,7 +31,7 @@ function Assembly() {
         <source media="(min-width: 768px) and (prefers-reduced-motion: no-preference)" srcSet="/images/exhibition/assembly.webp" />
         <Image src="/images/exhibition/car.webp" width={800} height={660} alt="An autonomous robot car with an ultrasonic sensor, controller and four motorised wheels" sizes="(max-width: 768px) 89vw, 620px" quality={65} loading="eager" fetchPriority="high" decoding="sync" />
       </picture>
-      <figcaption>01 / Autonomous Robot Car</figcaption>
+      <figcaption>Autonomous robot car</figcaption>
     </figure>
   );
 }

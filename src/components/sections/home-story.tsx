@@ -13,7 +13,7 @@ export function HomeAbout() {
     <section className="home-about" id="future-classroom" aria-labelledby="home-about-title">
       <div className="horizon-width">
         <div className="about-brief">
-          <p className="chapter">01 / About Intellion Tech</p>
+          <p className="chapter">About Intellion Tech</p>
           <h2 id="home-about-title">What If Every Institution Could Teach <em>Tomorrow’s Skills?</em></h2>
           <p className="challenge">Many students learn about technology without getting enough opportunities to build with it.</p>
           <p>{siteConfig.description}</p>
@@ -22,7 +22,6 @@ export function HomeAbout() {
         <div className="guide-dock">
           <figure>
             <ClassroomPhoto />
-            <figcaption>Illustrative classroom · <a href="https://www.pexels.com/photo/children-creating-machines-7869134/">Vanessa Loring / Pexels</a></figcaption>
           </figure>
         </div>
       </div>
@@ -34,7 +33,7 @@ export function HomePrograms() {
   return (
     <section id="training-programs" className="home-programs" data-theme="light" aria-labelledby="home-programs-title">
       <div className="horizon-width">
-        <p className="chapter">02 / Training programs</p>
+        <p className="chapter">Training programs</p>
         <h2 id="home-programs-title">
           Learn It. Build It.<br />
           <em>Bring It to <span>Life.
@@ -85,7 +84,7 @@ export function HomeInstitutions() {
     <section className="home-institutions" id="institutional-partnership" data-theme="light" aria-labelledby="home-institutions-title">
       <div className="horizon-width">
         <div>
-          <p className="chapter">03 / Institutional Partnerships</p>
+          <p className="chapter">Institutional partnerships</p>
           <h2 id="home-institutions-title">Your Institution. <br />Our Expertise. <br /><em>Their Future.</em></h2>
           <Link href="/contact" className="horizon-button warm">Become a Partner <ArrowUpRight /></Link>
         </div>

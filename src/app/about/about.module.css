@@ -72,8 +72,6 @@
 .story > div { grid-template-columns: 46% 47% }
 .photo { position: relative; aspect-ratio: 1.45; border-radius: clamp(1rem,2vw,2rem); overflow: hidden }
 .photo img { object-fit: cover; object-position: 50% 60% }
-.story figcaption { font-size: .78rem; color: var(--slate); margin-top: .65rem }
-.story figcaption a { text-decoration: underline; text-underline-offset: .2em }
 .story h2 ~ p,.philosophy h2 ~ p { margin-top: 1.28rem; color: var(--slate); max-width: 54ch }
 .story h2 + p { font-size: var(--font-size-lead); color: var(--ocean); line-height: 1.48 }
 .split { display: grid; grid-template-columns: 1fr 1fr; background: var(--ocean) }
@@ -87,7 +85,6 @@
   display: block; margin-bottom: 1.5rem; color: var(--ice);
 }
 .split article:last-child svg { color: var(--sky) }
-.index { font: 500 .76rem/1.4 var(--font-plex-mono); text-transform: uppercase; letter-spacing: .13em; margin-bottom: 1rem }
 .split h2 { font-size: calc(var(--heading) * .83) }
 .split h2 + p { color: var(--ice); margin-block: 1.15rem; max-width: 46ch; font-size: clamp(1rem,1.26vw,1.25rem) }
 .split summary {

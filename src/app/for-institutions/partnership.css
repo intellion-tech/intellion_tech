@@ -266,18 +266,8 @@
     max-width: 30rem;
   }
 
-  .partnership-journey__eyebrow {
-    color: var(--sky);
-    font-family: var(--font-plex-mono);
-    font-size: var(--font-size-caption);
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
   .partnership-journey__intro h2 {
     max-width: 14ch;
-    margin-top: 1.5rem;
     font-size: clamp(2rem, 3.75vw, 4rem);
     font-weight: 500;
     letter-spacing: -0.05em;
@@ -285,7 +275,7 @@
     text-wrap: balance;
   }
 
-  .partnership-journey__intro > p:not(.partnership-journey__eyebrow) {
+  .partnership-journey__intro h2 + p {
     max-width: 42ch;
     margin-top: 1.75rem;
     color: var(--muted-foreground);

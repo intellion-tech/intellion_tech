@@ -13,7 +13,7 @@ const views = [
   { id: undefined, label: "All", description: "Robot with a neural network and microcontroller" },
   { id: "ai", label: "AI", description: "Neural network with three connected layers" },
   { id: "robotics", label: "Robotics", description: "Mechanical robot on an illuminated base" },
-  { id: "stem", label: "STEM", description: "Microcontroller board with a central processor" },
+  { id: "electronics", label: "Electronics", description: "Microcontroller board with a central processor" },
 ] as const;
 
 export function Studio({ subject }: { subject?: Subject }) {
@@ -41,7 +41,7 @@ export function Studio({ subject }: { subject?: Subject }) {
           <div className={styles.poster} data-focus={focus} aria-hidden="true">
             {(!focus || focus === "ai") && <ProgramIllustration program="ai" preview />}
             {(!focus || focus === "robotics") && <ProgramIllustration program="robotics" />}
-            {(!focus || focus === "stem") && <ProgramIllustration program="electronics" />}
+            {(!focus || focus === "electronics") && <ProgramIllustration program="electronics" />}
           </div>
         )}
         {enabled && <SceneBoundary onFailure={failed}>

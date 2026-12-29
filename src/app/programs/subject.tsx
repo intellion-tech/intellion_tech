@@ -8,7 +8,6 @@ import styles from "./programs.module.css";
 function Objectives({ subject }: { subject: Subject }) {
   return (
     <div className={styles.objectives} data-rise>
-      <p className={styles.kicker}>Learning objectives</p>
       <h2>What students <em>can learn.</em></h2>
       <ul>
         {curriculum[subject].objectives.map(goal => (
@@ -57,7 +56,7 @@ function Projects({ subject }: { subject: Subject }) {
 }
 
 export function SubjectPage({ subject }: { subject: Subject }) {
-  const next = { ai: "robotics", robotics: "stem", stem: "ai" } as const;
+  const next = { ai: "robotics", robotics: "electronics", electronics: "ai" } as const;
   const destination = next[subject];
   return (
     <EditorialMotion>

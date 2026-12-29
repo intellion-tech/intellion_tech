@@ -48,7 +48,7 @@
 .intro h1 > span > span { display: inline-block }
 .intro h1 > span:last-child { color: var(--sky) }
 .intro p[data-copy], .core article > div:first-child > p:last-of-type,
-.support article p, .levels p:not(.kicker), .guide p:not(.kicker), .objectives li {
+.supportTopics li > p:last-child, .levels p:not(.kicker), .guide p:not(.kicker), .objectives li {
   font-size: clamp(1rem, 1.25vw, 1.19rem);
   line-height: 1.65;
 }
@@ -67,10 +67,10 @@
 .hero[data-course="robotics"] > div { grid-template-columns: 54% 46% }
 .hero[data-course="robotics"] .intro { grid-area: 1 / 2; padding-left: 5% }
 .hero[data-course="robotics"] h1 { font-size: clamp(3rem, 8.1vw, 8.2rem) }
-.hero[data-course="robotics"] h1 span, .hero[data-course="stem"] h1 span:last-child { color: var(--cloud) }
-.hero[data-course="stem"] { background: linear-gradient(125deg, #061426 15%, #0a334a, #104998) }
-.hero[data-course="stem"] h1 { font-size: clamp(3rem, 7.85vw, 8rem) }
-.hero[data-course="stem"] h1 > span:first-child { color: var(--sky) }
+.hero[data-course="robotics"] h1 span, .hero[data-course="electronics"] h1 span:last-child { color: var(--cloud) }
+.hero[data-course="electronics"] { background: linear-gradient(125deg, #061426 15%, #0a334a, #104998) }
+.hero[data-course="electronics"] h1 { font-size: clamp(3rem, 6.3vw, 6.6rem) }
+.hero[data-course="electronics"] h1 > span:first-child { color: var(--sky) }
 .studio { display: grid; justify-items: center; gap: 1.3rem }
 .stage { width: 100%; aspect-ratio: 700/550; position: relative; isolation: isolate }
 .orbits, .poster { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; color: #66cfff; z-index: -1 }
@@ -112,15 +112,13 @@
 .core article + article { border-top: 1px solid #c0d0e6 }
 .core article + article > div:first-child { grid-area: 1 / 2 }
 .kicker {
-  font: 500 clamp(.72rem, 1vw, .9rem)/1.55 var(--font-plex-mono);
-  text-transform: uppercase;
-  letter-spacing: .095em;
+  font: 650 clamp(.875rem, 1.1vw, 1rem)/1.45 var(--font-inter);
   display: flex;
   align-items: center;
-  gap: .75rem;
+  gap: .55rem;
   margin-bottom: 1.5rem;
 }
-.kicker::before { content: ""; flex: none; width: 2.4rem; height: 2px; background: var(--sunrise) }
+.kicker::before { content: ""; flex: 0 0 1.1rem; height: 2px; border-radius: 2px; background: var(--sunrise) }
 .core h2, .support h2, .levels h2, .guide h2:not(.kicker), .invite h2 {
   font-size: clamp(2.5rem, 4.6vw, 4.8rem);
   font-weight: 600;
@@ -153,11 +151,14 @@
 .lab p { color: #d6e6fa; font-size: .95rem; min-height: 4.95em }
 .support, .invite { background: var(--ocean); color: var(--cloud) }
 .support em, .invite em { color: var(--sky) }
-.support article { position: relative; padding-left: 4.75rem }
-.support article svg { position: absolute; left: 0; top: 0; color: var(--sky); width: 3.25rem; height: 3.25rem }
-.support article + article { border-top: 1px solid #475569; margin-top: 2rem; padding-top: 2rem }
-.support article + article svg { top: 2rem }
-.support article p { color: #d6e6fa; margin-top: .8rem }
+.support > div { align-items: start }
+.supportTopics { list-style: none }
+.supportTopics li { position: relative; padding-left: 4.75rem }
+.supportTopics svg { position: absolute; left: 0; top: 0; color: var(--sky); width: 3.25rem; height: 3.25rem }
+.supportTopics li + li { border-top: 1px solid #475569; margin-top: 2rem; padding-top: 2rem }
+.supportTopics li + li svg { top: 2rem }
+.supportTopics li > p:last-child { color: #d6e6fa; margin-top: .8rem }
+.topicStatus { margin-top: .45rem; color: var(--amber); font-size: .875rem; font-weight: 600 }
 .levels > div { align-items: start }
 .levels li { display: flex; gap: 1.6rem; padding-block: 1.7rem; border-top: 1px solid #b4c6e2 }
 .levels li > span { font: 500 1rem var(--font-plex-mono); color: #174eda; padding-top: .35rem }
@@ -195,12 +196,12 @@
 .guide[data-course="robotics"] .topics p { margin: 0 }
 .guide[data-course="robotics"] .topics h3 { align-items: baseline; gap: 1.5rem }
 .guide[data-course="robotics"] .topics span { font: 500 clamp(1.5rem, 2.5vw, 2.7rem)/1 var(--font-sora); letter-spacing: -.08em }
-.guide[data-course="stem"] > section:first-child { grid-template-columns: 1.2fr 1fr }
-.guide[data-course="stem"] .objectives { grid-area: 1 / 2 }
-.guide[data-course="stem"] .topics { padding: clamp(1.5rem, 3vw, 3rem); background: var(--ocean); border-radius: 2rem; color: var(--cloud) }
-.guide[data-course="stem"] .topics article { border-color: #345274 }
-.guide[data-course="stem"] .topics span, .guide[data-course="stem"] strong { color: var(--sky) }
-.guide[data-course="stem"] .topics p { color: #d6e6fa }
+.guide[data-course="electronics"] > section:first-child { grid-template-columns: 1.2fr 1fr }
+.guide[data-course="electronics"] .objectives { grid-area: 1 / 2 }
+.guide[data-course="electronics"] .topics { padding: clamp(1.5rem, 3vw, 3rem); background: var(--ocean); border-radius: 2rem; color: var(--cloud) }
+.guide[data-course="electronics"] .topics article { border-color: #345274 }
+.guide[data-course="electronics"] .topics span, .guide[data-course="electronics"] strong { color: var(--sky) }
+.guide[data-course="electronics"] .topics p { color: #d6e6fa }
 .projects { background: var(--ice) }
 .projects > div { display: grid; grid-template-columns: 1.14fr 1fr 1fr; gap: 3rem }
 .projects article { border-top: 2px solid var(--royal); padding-top: 1.5rem }
@@ -232,14 +233,14 @@
   }
   .hero > div { padding-block: 7.8rem 3rem; gap: 1.25rem }
   .intro, .hero[data-course="robotics"] .intro { grid-area: auto; padding: 0; text-align: center; align-items: center }
-  .intro h1, .hero[data-course="stem"] h1, .hero[data-course="robotics"] h1 { font-size: clamp(2.5rem, 9.2vw, 4.6rem) }
+  .intro h1, .hero[data-course="electronics"] h1, .hero[data-course="robotics"] h1 { font-size: clamp(2.5rem, 9.2vw, 4.6rem) }
   .hero:not([data-course]) h1 > span { display: inline-block; padding: .06em .09em; margin: -.06em 0 }
   .hero:not([data-course]) h1 { font-size: min(9.2vw,4.2rem); text-wrap: wrap; max-width: 9.3em }
   .intro p[data-copy] { margin-top: 1.35rem; max-width: 50ch }
   .actions { justify-content: center; margin-top: 1.2rem }
   .back { margin-top: -1.4rem; margin-bottom: .9rem }
   .studio { gap: .5rem; width: min(100%, 29rem); margin: auto }
-  .core article + article > div:first-child, .guide[data-course="stem"] .objectives { grid-area: auto }
+  .core article + article > div:first-child, .guide[data-course="electronics"] .objectives { grid-area: auto }
   .lab svg { max-height: 10rem }
   .support h2 { max-width: 12ch }
   .guide[data-course="robotics"] .objectives { display: block }
@@ -250,7 +251,7 @@
 }
 @media (max-width: 40rem) {
   .hero > div { padding-block: 7.4rem 2.25rem }
-  .intro h1, .hero[data-course="stem"] h1, .hero[data-course="robotics"] h1 { font-size: 13vw }
+  .intro h1, .hero[data-course="electronics"] h1, .hero[data-course="robotics"] h1 { font-size: 13vw }
   .actions { gap: .8rem }
   .actions a:first-child { padding-inline: 1.1em; gap: .5em }
   .controls button { padding: 0 .9em }
@@ -262,9 +263,9 @@
   .lab { border-radius: 1.4rem; padding: 1.2rem }
   .lab p { min-height: 0; font-size: .9rem }
   .lab text { font-size: 18px }
-  .support article { padding-left: 0 }
-  .support article svg { position: static; width: 2.5rem; height: 2.5rem; margin-bottom: 1rem }
+  .supportTopics li { padding-left: 0 }
+  .supportTopics svg { position: static; width: 2.5rem; height: 2.5rem; margin-bottom: 1rem }
   .skills li { font-size: .875rem; padding: .35rem 0 }
   .skills { gap: 1rem }
-  .guide[data-course="stem"] .topics { padding: 1.5rem 1.2rem .3rem }
+  .guide[data-course="electronics"] .topics { padding: 1.5rem 1.2rem .3rem }
 }

@@ -11,9 +11,7 @@
 .privacy article { padding-block: 1rem 5rem }
 .privacy section { display: grid; grid-template-columns: 32% 61%; justify-content: space-between; padding-block: clamp(2rem,4vw,4rem); border-bottom: 1px solid #cddae9 }
 .privacy h2 { font: 600 clamp(1.45rem,2vw,2rem)/1.23 var(--font-sora); letter-spacing: -.045em }
-.privacy h2 span { display: flex; align-items: center; gap: .65rem; margin-bottom: .6rem; color: #204ed0; font: 500 .9rem/1.4 var(--font-plex-mono) }
 .privacy article p { color: var(--slate); max-width: 66ch; line-height: 1.72; font-size: clamp(1rem,1.25vw,1.12rem) }
-.privacy h2 span::before { content: ""; width: 1.9rem; height: 2px; background: var(--sunrise) }
 .privacy article p + p,.privacy aside p { margin-top: 1rem }
 .privacy aside { margin-block: 2rem; padding: clamp(1.4rem,3vw,2.6rem); background: var(--ice); border-radius: 1.5rem }
 .privacy aside a { color: #204ed0; text-decoration: underline; text-underline-offset: .2em }

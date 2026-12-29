@@ -4,26 +4,11 @@
   padding-block: var(--space-section-compact);
   overflow: clip;
 }
-.label {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  border-top: 1px solid var(--border-subtle);
-  padding-top: 1rem;
-  font: 500 var(--font-size-caption)/1.5 var(--font-plex-mono);
-  letter-spacing: .14em;
-}
-.label::before {
-  content: "";
-  width: 2.5rem;
-  height: 2px;
-  background: var(--royal);
-}
 .intro {
   display: grid;
   align-items: end;
   gap: 1.5rem;
-  margin-block: clamp(2rem, 3vw, 3.25rem);
+  margin-bottom: clamp(2rem, 3vw, 3.25rem);
 }
 .intro h2 {
   font-weight: 500;
@@ -38,12 +23,12 @@
   font-style: normal;
   color: var(--sunrise);
 }
-.section p {
+.section p:not(:global(.chapter)) {
   color: var(--slate);
   font-size: var(--font-size-body);
   line-height: 1.65;
 }
-.intro p {
+.intro > p {
   max-width: 44ch;
 }
 .story {
@@ -194,15 +179,6 @@
   height: clamp(10rem, 46vw, 13rem);
   filter: drop-shadow(0 12px 9px #2563eb24);
 }
-@media (max-width: 23rem) {
-  .label {
-    letter-spacing: .08em;
-    gap: .5rem;
-  }
-  .label::before {
-    width: 1.5rem;
-  }
-}
 @media (min-width: 40rem) {
   .section[data-horizontal=false] .detail {
     grid-template-columns: 1fr 36%;
@@ -217,14 +193,14 @@
     padding-block: clamp(2.25rem, 3vw, 3.5rem) 1.25rem;
   }
   .intro {
-    margin-block: clamp(1.75rem, 2.4vw, 2.6rem) 1.5rem;
+    margin-bottom: 1.5rem;
     grid-template-columns: 65% 1fr;
     column-gap: 4%;
   }
   .intro h2 {
     font-size: min(5.12vw, 5.15rem);
   }
-  .intro p {
+  .intro > p {
     padding-bottom: .35rem;
     font-size: clamp(1rem, 1.25vw, 1.25rem);
   }

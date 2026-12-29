@@ -12,9 +12,14 @@ export const programLinks = [
     description: "Hands-on robotics learning.",
   },
   {
-    label: "Coding and STEM",
-    href: "/programs/stem",
-    description: "Coding and STEM foundations.",
+    label: "Coding and Electronics",
+    href: "/programs/electronics",
+    description: "Programming and circuit basics.",
+  },
+  {
+    label: "Other Trainings",
+    href: "/programs/other-trainings",
+    description: "Explore digital logic and computer vision.",
   },
 ] as const satisfies readonly NavigationLink[];
 
